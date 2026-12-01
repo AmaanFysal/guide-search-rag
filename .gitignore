@@ -13,3 +13,4 @@ data/chunks/
 # Embedding cache and downloaded models
 data/index/
 .cache/
+

@@ -1,5 +1,7 @@
 # GuideSearch
 
+[![tests](https://github.com/AmaanFysal/guide-search-rag/actions/workflows/tests.yml/badge.svg)](https://github.com/AmaanFysal/guide-search-rag/actions/workflows/tests.yml)
+
 An evaluated RAG engine that answers questions about UK care home infection control and ventilation guidance, with citations. It searches 28 pages of official guidance from UKHSA, DHSC, HSE and CQC, answers with Claude from the top 5 passages only, and cites every statement. Each design choice was measured on a 50-question golden set.
 
 > Not clinical advice. Answers come only from the indexed public guidance and may be out of date.
@@ -379,3 +381,7 @@ Observations:
 ## Stack
 
 Python, BM25 (rank-bm25), bge-base embeddings and bge-reranker via fastembed, Claude with the Citations API, an LLM judge, FastAPI, Streamlit, and optionally pgvector.
+
+## Licence
+
+The code is released under the [MIT Licence](LICENSE). The guidance documents in `data/raw/` are Crown copyright and published under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).

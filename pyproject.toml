@@ -3,6 +3,7 @@ name = "guidesearch"
 version = "0.1.0"
 description = "Evaluated RAG engine for UK care home infection control and air quality guidance"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "anthropic>=2.16.0",
