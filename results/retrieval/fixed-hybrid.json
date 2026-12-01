@@ -1,0 +1,786 @@
+{
+ "strategy": "fixed",
+ "retriever": "hybrid",
+ "summary": {
+  "recall@5": 0.744,
+  "recall@20": 0.8869,
+  "mrr@10": 0.641,
+  "ndcg@10": 0.6692,
+  "latency_p50_ms": 10.63
+ },
+ "questions": [
+  {
+   "id": "q01",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "hse-ventilation-co2-monitors:fixed:0000",
+    "hse-ventilation-examples:fixed:0001",
+    "hse-ventilation-co2-monitors:fixed:0001",
+    "hse-ventilation-co2-monitors:fixed:0002",
+    "hse-ventilation-co2-monitors:fixed:0003"
+   ]
+  },
+  {
+   "id": "q02",
+   "type": "exact_term",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "hse-ventilation-co2-monitors:fixed:0001",
+    "hse-ventilation-examples:fixed:0001",
+    "hse-ventilation-co2-monitors:fixed:0000",
+    "hse-ventilation-assessing-risk:fixed:0000",
+    "hse-ventilation-examples:fixed:0000"
+   ]
+  },
+  {
+   "id": "q03",
+   "type": "exact_term",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "hse-ventilation-co2-monitors:fixed:0000",
+    "hse-ventilation-co2-monitors:fixed:0001",
+    "hse-ventilation-co2-monitors:fixed:0003",
+    "hse-ventilation-co2-monitors:fixed:0002",
+    "hse-ventilation-examples:fixed:0001"
+   ]
+  },
+  {
+   "id": "q04",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "hse-ventilation-assessing-risk:fixed:0000",
+    "hse-ventilation-examples:fixed:0000",
+    "hse-ventilation-how-to-improve:fixed:0000",
+    "hse-ventilation-how-to-improve:fixed:0001",
+    "hse-ventilation-overview:fixed:0000"
+   ]
+  },
+  {
+   "id": "q05",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 0.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-background:fixed:0008",
+    "safer-visiting-outbreaks:fixed:0000",
+    "understanding-infection-asc:fixed:0000",
+    "understanding-infection-asc:fixed:0001",
+    "safer-visiting-outbreaks:fixed:0001"
+   ]
+  },
+  {
+   "id": "q06",
+   "type": "multi_doc",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 0.8772
+   },
+   "missed_evidence": [],
+   "top5": [
+    "hse-ventilation-temperature:fixed:0000",
+    "ukhsa-ventilation-respiratory:fixed:0002",
+    "ipc-asc-standard-precautions:fixed:0009",
+    "hse-ventilation-how-to-improve:fixed:0000",
+    "ukhsa-ventilation-respiratory:fixed:0001"
+   ]
+  },
+  {
+   "id": "q07",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-standard-precautions:fixed:0010",
+    "ipc-asc-standard-precautions:fixed:0011",
+    "ukhsa-ventilation-respiratory:fixed:0004",
+    "ukhsa-ventilation-respiratory:fixed:0001",
+    "ari-outbreaks-care-homes:fixed:0033"
+   ]
+  },
+  {
+   "id": "q08",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.5,
+    "ndcg@10": 0.6309
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-standard-precautions:fixed:0009",
+    "ipc-asc-standard-precautions:fixed:0010",
+    "hse-ventilation-how-to-improve:fixed:0000",
+    "ukhsa-ventilation-respiratory:fixed:0001",
+    "ukhsa-ventilation-respiratory:fixed:0002"
+   ]
+  },
+  {
+   "id": "q09",
+   "type": "multi_doc",
+   "metrics": {
+    "recall@5": 0.25,
+    "recall@20": 0.25,
+    "mrr@10": 1.0,
+    "ndcg@10": 0.3904
+   },
+   "missed_evidence": [
+    0,
+    1,
+    2
+   ],
+   "top5": [
+    "ari-outbreaks-care-homes:fixed:0033",
+    "ipc-asc-standard-precautions:fixed:0009",
+    "ari-outbreaks-care-homes:fixed:0046",
+    "ari-outbreaks-care-homes:fixed:0001",
+    "ari-outbreaks-care-homes:fixed:0000"
+   ]
+  },
+  {
+   "id": "q10",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 0.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.1429,
+    "ndcg@10": 0.3333
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ukhsa-ventilation-respiratory:fixed:0001",
+    "ukhsa-ventilation-respiratory:fixed:0005",
+    "hse-ventilation-how-to-improve:fixed:0001",
+    "ukhsa-ventilation-respiratory:fixed:0002",
+    "ipc-asc-standard-precautions:fixed:0009"
+   ]
+  },
+  {
+   "id": "q11",
+   "type": "multi_doc",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.5,
+    "ndcg@10": 0.6934
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ukhsa-ventilation-respiratory:fixed:0000",
+    "hse-ventilation-how-to-improve:fixed:0001",
+    "ukhsa-ventilation-respiratory:fixed:0003",
+    "ukhsa-ventilation-respiratory:fixed:0001",
+    "ukhsa-ventilation-respiratory:fixed:0002"
+   ]
+  },
+  {
+   "id": "q12",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ukhsa-ventilation-respiratory:fixed:0002",
+    "ukhsa-ventilation-respiratory:fixed:0001",
+    "ukhsa-ventilation-respiratory:fixed:0003",
+    "ipc-asc-standard-precautions:fixed:0009",
+    "hse-ventilation-how-to-improve:fixed:0000"
+   ]
+  },
+  {
+   "id": "q13",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 0.5,
+    "recall@20": 0.5,
+    "mrr@10": 0.25,
+    "ndcg@10": 0.2641
+   },
+   "missed_evidence": [
+    0
+   ],
+   "top5": [
+    "cqc-ipc-care-homes:fixed:0000",
+    "ari-outbreaks-care-homes:fixed:0025",
+    "cqc-ipc-care-homes:fixed:0001",
+    "cqc-ipc-care-homes:fixed:0014",
+    "ipc-asc-manager-resources:fixed:0002"
+   ]
+  },
+  {
+   "id": "q14",
+   "type": "multi_doc",
+   "metrics": {
+    "recall@5": 0.0,
+    "recall@20": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
+   },
+   "missed_evidence": [
+    0,
+    1
+   ],
+   "top5": [
+    "ari-outbreaks-care-homes:fixed:0001",
+    "ari-outbreaks-care-homes:fixed:0017",
+    "ari-outbreaks-care-homes:fixed:0027",
+    "ari-outbreaks-care-homes:fixed:0035",
+    "ari-outbreaks-care-homes:fixed:0032"
+   ]
+  },
+  {
+   "id": "q15",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.25,
+    "ndcg@10": 0.4307
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-ipc-asc:fixed:0028",
+    "ari-ipc-asc:fixed:0029",
+    "ari-ipc-asc:fixed:0021",
+    "ari-outbreaks-care-homes:fixed:0041",
+    "ari-outbreaks-care-homes:fixed:0036"
+   ]
+  },
+  {
+   "id": "q16",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.5,
+    "ndcg@10": 0.6309
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-report-outbreak:fixed:0001",
+    "ari-report-outbreak:fixed:0000",
+    "ipc-asc-managing-outbreaks:fixed:0004",
+    "understanding-infection-asc:fixed:0003",
+    "ari-outbreaks-care-homes:fixed:0012"
+   ]
+  },
+  {
+   "id": "q17",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 0.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.125,
+    "ndcg@10": 0.3155
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-ipc-asc:fixed:0031",
+    "ipc-asc-manager-resources:fixed:0005",
+    "ipc-asc-managing-outbreaks:fixed:0009",
+    "ipc-asc-managing-outbreaks:fixed:0010",
+    "ipc-asc-managing-outbreaks:fixed:0008"
+   ]
+  },
+  {
+   "id": "q18",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-outbreaks-care-homes:fixed:0029",
+    "ari-ipc-asc:fixed:0025",
+    "ari-ipc-asc:fixed:0018",
+    "ari-outbreaks-care-homes:fixed:0030",
+    "ari-ipc-asc:fixed:0024"
+   ]
+  },
+  {
+   "id": "q19",
+   "type": "table",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-outbreaks-care-homes:fixed:0030",
+    "ari-ipc-asc:fixed:0022",
+    "ari-outbreaks-care-homes:fixed:0029",
+    "ari-ipc-asc:fixed:0008",
+    "ari-outbreaks-care-homes:fixed:0035"
+   ]
+  },
+  {
+   "id": "q20",
+   "type": "exact_term",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-ipc-asc:fixed:0016",
+    "ipc-asc-standard-precautions:fixed:0017",
+    "ipc-asc-standard-precautions:fixed:0016",
+    "ipc-asc-clinical-interventions:fixed:0002",
+    "ipc-asc-glossary:fixed:0005"
+   ]
+  },
+  {
+   "id": "q21",
+   "type": "table",
+   "metrics": {
+    "recall@5": 0.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.1111,
+    "ndcg@10": 0.301
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-ipc-asc:fixed:0020",
+    "cqc-ipc-care-homes:fixed:0009",
+    "ari-ipc-asc:fixed:0021",
+    "ari-ipc-asc:fixed:0013",
+    "ipc-asc-why-it-matters:fixed:0005"
+   ]
+  },
+  {
+   "id": "q22",
+   "type": "table",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-ppe-poster:fixed:0000",
+    "ari-ppe-poster:fixed:0001",
+    "ari-ipc-asc:fixed:0017",
+    "ipc-asc-standard-precautions:fixed:0016",
+    "ipc-asc-transmission-based-precautions:fixed:0002"
+   ]
+  },
+  {
+   "id": "q23",
+   "type": "table",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.5,
+    "ndcg@10": 0.6309
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-outbreaks-care-homes:fixed:0032",
+    "ipc-asc-staff-health:fixed:0003",
+    "ari-outbreaks-care-homes:fixed:0031",
+    "ari-ipc-asc:fixed:0003",
+    "ipc-asc-staff-health:fixed:0005"
+   ]
+  },
+  {
+   "id": "q24",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-outbreaks-care-homes:fixed:0048",
+    "ari-outbreaks-care-homes:fixed:0036",
+    "ari-outbreaks-care-homes:fixed:0049",
+    "ari-outbreaks-care-homes:fixed:0037",
+    "ari-ipc-asc:fixed:0021"
+   ]
+  },
+  {
+   "id": "q25",
+   "type": "exact_term",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.5,
+    "ndcg@10": 0.6309
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-outbreaks-care-homes:fixed:0035",
+    "ari-outbreaks-care-homes:fixed:0037",
+    "ari-outbreaks-care-homes:fixed:0034",
+    "ari-ipc-asc:fixed:0008",
+    "ari-outbreaks-care-homes:fixed:0036"
+   ]
+  },
+  {
+   "id": "q26",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ari-outbreaks-care-homes:fixed:0033",
+    "ari-outbreaks-care-homes:fixed:0046",
+    "ipc-asc-managing-outbreaks:fixed:0007",
+    "ari-ipc-asc:fixed:0030",
+    "ari-ipc-asc:fixed:0031"
+   ]
+  },
+  {
+   "id": "q27",
+   "type": "multi_doc",
+   "metrics": {
+    "recall@5": 0.0,
+    "recall@20": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
+   },
+   "missed_evidence": [
+    0,
+    1,
+    2
+   ],
+   "top5": [
+    "ari-ipc-asc:fixed:0034",
+    "safer-visiting-outbreaks:fixed:0002",
+    "safer-visiting-outbreaks:fixed:0001",
+    "safer-visiting-outbreaks:fixed:0005",
+    "ipc-asc-managing-outbreaks:fixed:0007"
+   ]
+  },
+  {
+   "id": "q28",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 0.0,
+    "recall@20": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
+   },
+   "missed_evidence": [
+    0
+   ],
+   "top5": [
+    "ipc-asc-diarrhoea-vomiting:fixed:0005",
+    "safer-visiting-outbreaks:fixed:0004",
+    "ipc-asc-infections-a-z:fixed:0010",
+    "ipc-asc-infections-a-z:fixed:0009",
+    "ipc-asc-diarrhoea-vomiting:fixed:0015"
+   ]
+  },
+  {
+   "id": "q29",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 0.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-infections-a-z:fixed:0010",
+    "ipc-asc-diarrhoea-vomiting:fixed:0007",
+    "ipc-asc-glossary:fixed:0008",
+    "ipc-asc-infections-a-z:fixed:0009",
+    "cqc-ipc-care-homes:fixed:0002"
+   ]
+  },
+  {
+   "id": "q30",
+   "type": "table",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.2,
+    "ndcg@10": 0.3869
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-diarrhoea-vomiting:fixed:0005",
+    "ipc-asc-diarrhoea-vomiting:fixed:0004",
+    "ipc-asc-infections-a-z:fixed:0009",
+    "ipc-asc-diarrhoea-vomiting:fixed:0009",
+    "ipc-asc-diarrhoea-vomiting:fixed:0006"
+   ]
+  },
+  {
+   "id": "q31",
+   "type": "exact_term",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-diarrhoea-vomiting:fixed:0004",
+    "cqc-ipc-care-homes:fixed:0011",
+    "ipc-asc-standard-precautions:fixed:0019",
+    "cqc-ipc-care-homes:fixed:0014",
+    "ipc-asc-tuberculosis:fixed:0000"
+   ]
+  },
+  {
+   "id": "q32",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-diarrhoea-vomiting:fixed:0008",
+    "ipc-asc-diarrhoea-vomiting:fixed:0007",
+    "ipc-asc-clinical-interventions:fixed:0013",
+    "ipc-asc-infections-a-z:fixed:0003",
+    "ipc-asc-diarrhoea-vomiting:fixed:0002"
+   ]
+  },
+  {
+   "id": "q33",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-standard-precautions:fixed:0031",
+    "ipc-asc-standard-precautions:fixed:0032",
+    "ipc-asc-standard-precautions:fixed:0034",
+    "ipc-asc-standard-precautions:fixed:0033",
+    "ipc-asc-standard-precautions:fixed:0039"
+   ]
+  },
+  {
+   "id": "q34",
+   "type": "exact_term",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.5,
+    "ndcg@10": 0.6309
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-standard-precautions:fixed:0028",
+    "ipc-asc-standard-precautions:fixed:0029",
+    "ipc-asc-standard-precautions:fixed:0027",
+    "ipc-asc-standard-precautions:fixed:0021",
+    "ipc-asc-standard-precautions:fixed:0026"
+   ]
+  },
+  {
+   "id": "q35",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.5,
+    "ndcg@10": 0.6241
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-transmission-based-precautions:fixed:0003",
+    "ipc-asc-standard-precautions:fixed:0039",
+    "ari-outbreaks-care-homes:fixed:0027",
+    "ari-outbreaks-care-homes:fixed:0030",
+    "ipc-asc-standard-precautions:fixed:0040"
+   ]
+  },
+  {
+   "id": "q36",
+   "type": "exact_term",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-why-it-matters:fixed:0012",
+    "ipc-asc-why-it-matters:fixed:0013",
+    "ipc-asc-standard-precautions:fixed:0040",
+    "ipc-asc-glossary:fixed:0007",
+    "ipc-asc-managing-outbreaks:fixed:0009"
+   ]
+  },
+  {
+   "id": "q37",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-manager-resources:fixed:0006",
+    "cqc-ipc-care-homes:fixed:0020",
+    "cqc-ipc-care-homes:fixed:0000",
+    "ipc-asc-manager-resources:fixed:0000",
+    "ipc-asc-manager-resources:fixed:0005"
+   ]
+  },
+  {
+   "id": "q38",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-vaccinations:fixed:0004",
+    "ari-ipc-asc:fixed:0006",
+    "cqc-ipc-care-homes:fixed:0024",
+    "ipc-asc-vaccinations:fixed:0005",
+    "ari-ipc-asc:fixed:0035"
+   ]
+  },
+  {
+   "id": "q39",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 1.0,
+    "ndcg@10": 1.0
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-tuberculosis:fixed:0004",
+    "ipc-asc-tuberculosis:fixed:0005",
+    "ipc-asc-tuberculosis:fixed:0006",
+    "ipc-asc-tuberculosis:fixed:0003",
+    "ipc-asc-tuberculosis:fixed:0007"
+   ]
+  },
+  {
+   "id": "q40",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 1.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.2,
+    "ndcg@10": 0.3869
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-infections-a-z:fixed:0008",
+    "ipc-asc-managing-outbreaks:fixed:0004",
+    "ipc-asc-infections-a-z:fixed:0005",
+    "ari-outbreaks-care-homes:fixed:0023",
+    "ipc-asc-infections-a-z:fixed:0006"
+   ]
+  },
+  {
+   "id": "q41",
+   "type": "lookup",
+   "metrics": {
+    "recall@5": 0.0,
+    "recall@20": 1.0,
+    "mrr@10": 0.1429,
+    "ndcg@10": 0.3333
+   },
+   "missed_evidence": [],
+   "top5": [
+    "ipc-asc-standard-precautions:fixed:0018",
+    "ipc-asc-manager-resources:fixed:0002",
+    "ari-ipc-asc:fixed:0012",
+    "ipc-asc-why-it-matters:fixed:0018",
+    "ipc-asc-manager-resources:fixed:0006"
+   ]
+  },
+  {
+   "id": "q42",
+   "type": "multi_doc",
+   "metrics": {
+    "recall@5": 0.5,
+    "recall@20": 0.5,
+    "mrr@10": 1.0,
+    "ndcg@10": 0.6131
+   },
+   "missed_evidence": [
+    1
+   ],
+   "top5": [
+    "ipc-asc-managing-outbreaks:fixed:0011",
+    "ipc-asc-managing-outbreaks:fixed:0013",
+    "ipc-asc-managing-outbreaks:fixed:0009",
+    "ipc-asc-managing-outbreaks:fixed:0012",
+    "ipc-asc-infections-a-z:fixed:0010"
+   ]
+  }
+ ]
+}
