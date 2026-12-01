@@ -11,10 +11,10 @@ An evaluated RAG engine that answers questions about UK care home infection cont
 | Corpus manifest and fetch | Done |
 | Parsing (gov.uk, HTML, PDF) | Done |
 | Chunking (fixed, section-aware) | Done |
-| Golden question set | 50 questions; checked against the source by an LLM in two passes and corrected; 1 reviewed by a person |
+| Golden question set | 50 questions; checked against the source by an LLM and corrected; q24 reviewed by a person |
 | Retrieval (dense, BM25, RRF fusion, cross-encoder re-ranking) and retrieval metrics | Done |
 | Generation with citations | Done |
-| Answer evaluation | Done: 50 questions, LLM judge (golden set still unreviewed) |
+| Answer evaluation | Done: 50 questions, LLM judge (golden set LLM-checked; q24 reviewed by a person) |
 | Chat UI | Not started |
 
 ## Quick start
@@ -109,7 +109,7 @@ A chunk counts as relevant to a piece of evidence when the overlap covers at lea
 
 `guidesearch golden` checks that every quote occurs exactly once in its document, that the type rules hold, and that every piece of evidence has at least one relevant chunk under every chunking strategy. It currently passes: each piece of evidence maps to 1 to 3 chunks.
 
-All 50 questions were drafted by an LLM from the source text and are marked `reviewed: false`. Each one needs a human check of the question wording, the reference answer and the evidence before the evaluation results are reported. Unanswerable questions were checked by searching the corpus for the key terms.
+All 50 questions were drafted by an LLM from the source text. `reviewed: true` means a person has checked the question wording, the reference answer and the evidence; an LLM check does not count, so 49 questions stay `false`. Unanswerable questions were checked by searching the corpus for the key terms.
 
 **LLM review.** Every reference answer and quote was then checked against the source documents, in two passes, by the same model that drafted them, so this is not an independent check. Changes made:
 
@@ -145,7 +145,7 @@ Retriever configurations are named by joining parts with `+`:
 
 With 42 questions, one question moving from found to not found changes R@5 by about 0.024 (less for questions with several pieces of evidence). Differences smaller than that are noise.
 
-**Results** (`uv run guidesearch eval-retrieval`, corrected golden set, not yet human-reviewed). Latency is the median per query on a laptop CPU.
+**Results** (`uv run guidesearch eval-retrieval`, corrected golden set; LLM-checked, q24 reviewed by a person). Latency is the median per query on a laptop CPU.
 
 | Chunks | Retriever | R@5 | R@20 | MRR@10 | nDCG@10 | p50 latency |
 | --- | --- | --- | --- | --- | --- | --- |
