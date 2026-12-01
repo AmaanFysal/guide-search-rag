@@ -1,0 +1,604 @@
+# GuideSearch golden question set.
+#
+# Each question lists the evidence needed to answer it. Evidence is a document id from
+# data/manifest.yaml plus a verbatim quote from that document (whitespace is ignored when
+# matching). `or:` lists other places that state the same fact; retrieving any one of them
+# counts. Run `guidesearch golden` to check every quote resolves to exactly one place.
+#
+# type:
+#   lookup       - answer is in one passage, question is paraphrased
+#   exact_term   - hinges on a specific term, code or number (tests keyword retrieval)
+#   table        - answer is in a table row
+#   multi_doc    - needs evidence from two or more documents
+#   unanswerable - the corpus does not answer it; the system should say "not found"
+#
+# reviewed: false means drafted by an LLM from the source text and not yet checked by a person.
+
+questions:
+  # ---------------------------------------------------------------- ventilation and air quality
+  - id: q01
+    type: lookup
+    question: Where should I put a CO2 monitor in a lounge so the reading is accurate?
+    reference_answer: >-
+      At head height, away from windows, doors and air supply openings, and more than 50cm away
+      from people because their breath contains CO2. Try several locations; larger spaces
+      usually need more than one.
+    evidence:
+      - doc: hse-ventilation-co2-monitors
+        quote: "Place them at head height and keep them away from: - windows - doors - air supply openings"
+      - doc: hse-ventilation-co2-monitors
+        quote: "Position the monitors over 50cm away from people as their exhaled breath contains CO2. If your monitor is too close it may give a misleadingly high reading. Try out several locations to find the most representative position for the monitor in the space. In larger spaces more than one sampling location will usually be required."
+    reviewed: false
+
+  - id: q02
+    type: exact_term
+    question: What CO2 level in ppm means a room is poorly ventilated?
+    reference_answer: >-
+      CO2 consistently above 1500ppm in an occupied room indicates poor ventilation and action is
+      needed. About 1000ppm corresponds to roughly 10 litres per second per person. CO2 is only a
+      broad guide, not a measure of safe levels.
+    evidence:
+      - doc: hse-ventilation-co2-monitors
+        quote: "1000ppm is equivalent to about 10 litres per second, per person. CO2 levels consistently higher than 1500ppm in an occupied room indicate poor ventilation and you should take action to improve it. Remember that CO2 measurements are only a broad guide to ventilation rather than demonstrating 'safe levels'"
+    reviewed: false
+
+  - id: q03
+    type: exact_term
+    question: Which type of portable CO2 monitor does HSE recommend?
+    reference_answer: Non-dispersive infrared (NDIR) CO2 monitors.
+    evidence:
+      - doc: hse-ventilation-co2-monitors
+        quote: "The most appropriate portable devices to use in the workplace are non-dispersive infrared (NDIR) CO2 monitors."
+    reviewed: false
+
+  - id: q04
+    type: lookup
+    question: What is the minimum amount of fresh air each person in a workplace should get?
+    reference_answer: >-
+      HSE's Approved Code of Practice says the fresh-air supply should not normally fall below 5 to
+      8 litres per second per person; 10 l/s per person is recommended in many guides.
+    evidence:
+      - doc: hse-ventilation-co2-monitors
+        quote: "HSE's Approved Code of Practice states that 'The fresh-air supply rate should not normally fall below 5 to 8 litres per second, per person (l/s/p). A value of 10 litres per second per person is recommended in many guides as a suitable value for most commercial buildings."
+        or:
+          - doc: hse-ventilation-assessing-risk
+            quote: "The fresh-air supply rate should not normally fall below 5 to 8 litres per second, per occupant."
+    reviewed: false
+
+  - id: q05
+    type: lookup
+    question: Is a care home legally required to ventilate its rooms, and under which regulation?
+    reference_answer: >-
+      Yes. Regulation 6 of the Workplace (Health, Safety and Welfare) Regulations requires employers
+      to ensure every enclosed workplace is ventilated by a sufficient quantity of fresh or
+      purified air.
+    evidence:
+      - doc: hse-ventilation-overview
+        quote: "Under regulation 6 of the Workplace Health, Safety and Welfare Regulations, employers must ‘ensure that every enclosed workplace is ventilated by a sufficient quantity of fresh or purified air’."
+    reviewed: false
+
+  - id: q06
+    type: multi_doc
+    question: It's winter and residents get cold with the windows open. How can we still ventilate?
+    reference_answer: >-
+      Partially open windows and doors, open higher-level windows to reduce draughts, or use
+      trickle vents. Air rooms when people are out, for example on a break; even 10 minutes an hour
+      helps.
+    evidence:
+      - doc: hse-ventilation-temperature
+        quote: "partially opening windows and doors can still provide adequate ventilation - opening higher-level windows will create fewer draughts - using trickle vents rather than opening windows"
+      - doc: hse-ventilation-how-to-improve
+        quote: "If it's too cold for the people in the room you can do this when they leave for a break. Even 10 minutes an hour can help increase the amount of fresh air, depending on the size of the room."
+    reviewed: false
+
+  - id: q07
+    type: lookup
+    question: Can we use portable fans in residents' rooms during a respiratory outbreak?
+    reference_answer: >-
+      No. Fans should not be used during an outbreak, and should be switched off where possible for
+      anyone with a cough or respiratory symptoms unless needed for comfort or safety.
+    evidence:
+      - doc: ipc-asc-standard-precautions
+        quote: "If a person has a cough or other respiratory symptoms, portable fans should be switched off where possible until the person is better, unless needed for comfort or safety. Do not use fans during an outbreak."
+    reviewed: false
+
+  - id: q08
+    type: lookup
+    question: Should internal doors be propped open to improve airflow in a care home?
+    reference_answer: >-
+      Internal doors can be kept open to improve airflow only if fire safety is not compromised.
+      Keep doors closed when caring for someone with an infection, based on risk assessment.
+    evidence:
+      - doc: ipc-asc-standard-precautions
+        quote: "Keep internal doors open to improve airflow, but only if fire safety is not compromised. Keep doors closed when caring for someone with an infection, based on risk assessment."
+    reviewed: false
+
+  - id: q09
+    type: multi_doc
+    question: What ventilation measures are recommended in a care home during a respiratory outbreak?
+    reference_answer: >-
+      Regularly let fresh air into all areas, improve ventilation in shared spaces as a measure
+      that prevents exposure at source, do not use portable fans during an outbreak, and hold
+      visits in spaces that can be ventilated, at windows or outdoors.
+    evidence:
+      - doc: ari-ipc-asc
+        quote: "reminders to regularly letting fresh air in, in all areas"
+      - doc: ipc-asc-managing-outbreaks
+        quote: "Start with measures that prevent exposure at the source, such as: - hand hygiene - improving ventilation in shared spaces"
+      - doc: ipc-asc-standard-precautions
+        quote: "Do not use fans during an outbreak."
+      - doc: ari-outbreaks-care-homes
+        quote: "Meeting spaces that can be readily decontaminated and ventilated, or meetings at windows, or outdoors if safe and in suitable weather can also be considered."
+    reviewed: false
+
+  - id: q10
+    type: lookup
+    question: Could we buy HEPA air purifiers instead of opening windows?
+    reference_answer: >-
+      Air cleaning devices are not a substitute for good ventilation. Where good ventilation cannot
+      be maintained, HEPA or UV air cleaning units can be a useful alternative for reducing
+      airborne transmission; consider room size, noise and maintenance.
+    evidence:
+      - doc: ukhsa-ventilation-respiratory
+        quote: "Air cleaning devices are not a substitute for good ventilation, however where it is not possible to maintain good ventilation, air cleaning units utilising HEPA filters or UV technologies could be a useful alternative for reducing airborne transmission of viruses. Things to consider when using air cleaning devices include whether the unit will be appropriate for the size of the area and other factors, such as noise and maintenance."
+    reviewed: false
+
+  - id: q11
+    type: multi_doc
+    question: Does air conditioning that recirculates indoor air help get rid of viruses?
+    reference_answer: >-
+      Not on its own. Devices that only recirculate indoor air do not remove airborne virus.
+      Recirculated air should be adequately filtered and have fresh air added before it is
+      reintroduced.
+    evidence:
+      - doc: ukhsa-ventilation-respiratory
+        quote: "Devices that only recirculate indoor air will not remove airborne virus from the home."
+      - doc: hse-ventilation-how-to-improve
+        quote: "Air to be recirculated should be adequately filtered to remove particulates and should have fresh air added to it before being reintroduced into the workplace."
+    reviewed: false
+
+  - id: q12
+    type: lookup
+    question: How warm should we keep a room for older people while ventilating it?
+    reference_answer: >-
+      People aged 65 or older, or with a long-term health condition, should have the room kept at
+      18°C or above.
+    evidence:
+      - doc: ukhsa-ventilation-respiratory
+        quote: "If you are 65 or older, or if you have a long-term health condition, you should keep the temperature in the room you are in to at least 18°C"
+    reviewed: false
+
+  - id: q13
+    type: lookup
+    question: What does CQC expect to see about ventilation when it inspects a care home's premises?
+    reference_answer: >-
+      Under "what good looks like" for premises and hygiene, CQC expects environmental measures
+      such as effective ventilation to have been implemented, and asks how layout and facilities
+      have been changed to support IPC and good ventilation.
+    evidence:
+      - doc: cqc-ipc-care-homes
+        quote: "Environmental measures such as effective ventilation have been implemented."
+      - doc: cqc-ipc-care-homes
+        quote: "How has the layout and facilities of the premises been changed to support IPC and good ventilation?"
+    reviewed: false
+
+  # ------------------------------------------------------------------- respiratory infections
+  - id: q14
+    type: multi_doc
+    question: How many residents need to be ill before it counts as a respiratory outbreak?
+    reference_answer: >-
+      Two or more linked residents with ARI or influenza-like illness. A 5-day window between
+      symptom onsets is used as a pragmatic guide; the home should then do a risk assessment and
+      inform the health protection team.
+    evidence:
+      - doc: ari-outbreaks-care-homes
+        quote: "An outbreak of an ARI is defined as 2 or more ARI or ILI cases in epidemiologically-linked residents. A 5-day window for case onset can be used as a pragmatic window for determining if there is an outbreak"
+      - doc: ari-ipc-asc
+        quote: "If 2 or more linked care home residents develop symptoms of a respiratory infection within 5 days of each other, the care home should undertake a risk assessment as soon as possible. The risk assessment should help to determine if there is an outbreak and if control measures are needed. The provider should inform the HPT (or other local partner) of a suspected outbreak."
+    reviewed: false
+
+  - id: q15
+    type: lookup
+    question: When can we stop outbreak measures after a flu outbreak?
+    reference_answer: >-
+      Outbreak measures can be lifted 5 days after symptom onset in the most recent symptomatic
+      resident. A local risk assessment should underpin the decision to lift outbreak control
+      measures.
+    evidence:
+      - doc: ari-outbreaks-care-homes
+        quote: "Outbreak measures can be lifted 5 days after the onset of symptoms in the most recent symptomatic resident. A local risk assessment should underpin the decision to lift outbreak control measures."
+    reviewed: false
+
+  - id: q16
+    type: lookup
+    question: What details do I need to hand before reporting an acute respiratory outbreak online?
+    reference_answer: >-
+      Setting postcode, CQC location ID if registered, total numbers of service users and staff,
+      numbers with symptoms, symptom start dates, any ARI test results, and COVID-19, flu and RSV
+      vaccination numbers. Do not delay reporting if testing isn't possible.
+    evidence:
+      - doc: ari-report-outbreak
+        quote: "If you cannot test people, do not wait. Report as soon as possible. You’ll need to know the: - setting postcode - Care Quality Commission (CQC) location ID, if you are CQC registered - total number of service users and staff in your setting - number of service users and staff with symptoms - dates when people’s symptoms started - test results for anyone tested for any ARI, for example COVID-19, flu or RSV - number of service users and staff vaccinated for COVID-19 and flu - number of service users vaccinated for RSV"
+    reviewed: false
+
+  - id: q17
+    type: lookup
+    question: Do we have to wait for the health protection team before starting outbreak control measures?
+    reference_answer: >-
+      No. The home should inform the HPT of a suspected outbreak but does not need to wait for its
+      advice if it can start the risk assessment and control measures itself.
+    evidence:
+      - doc: ari-ipc-asc
+        quote: "of a suspected outbreak. However, they are not required to wait for advice from the HPT (or other local partner) if they feel they are able to initiate the risk assessment and the control measures independently."
+        or:
+          - doc: understanding-infection-asc
+            quote: "It is important to recognise potential outbreaks promptly, and to implement control measures as soon as possible, to prevent further cases."
+    reviewed: false
+
+  - id: q18
+    type: lookup
+    question: How long should a resident with COVID-19 be kept away from other residents?
+    reference_answer: >-
+      At least 5 days from the start of respiratory symptoms, then until they feel well and have no
+      high temperature, usually no longer than 10 days in total. Seek clinical advice if still
+      unwell after 10 days.
+    evidence:
+      - doc: ari-ipc-asc
+        quote: "Care home residents who test positive for COVID-19 should be supported to stay away from others for a minimum of 5 days after the onset of respiratory symptoms. After 5 days, the resident can return to their normal activities if they feel well and no longer have a high temperature. If the resident is still unwell after 5 days, they should be supported to continue to stay away from others until they feel well and they no longer have a high temperature, and for usually no longer than 10 days in total. Seek clinical advice for anyone who is still unwell or has a temperature after 10 days, if not done already."
+        or:
+          - doc: ari-outbreaks-care-homes
+            quote: "Infection: Confirmed Covid-19 | Infectious period for residents: Minimum 5 days from symptom onset."
+    reviewed: false
+
+  - id: q19
+    type: table
+    question: A resident with flu has been started on antivirals. How long do they need to stay apart from others?
+    reference_answer: At least 3 days, or until symptoms have resolved if that is longer.
+    evidence:
+      - doc: ari-outbreaks-care-homes
+        quote: "Infection: Confirmed or probable influenza and has been treated with an antiviral | Infectious period for residents: The patient should be supported to stay away from others for at least 3 days, or until symptoms have resolved if longer."
+    reviewed: false
+
+  - id: q20
+    type: exact_term
+    question: When do staff need to wear an FFP3 respirator, and does it need fit testing?
+    reference_answer: >-
+      FFP3 respirators are required during aerosol generating procedures on someone with symptoms
+      of ARI or another airborne or droplet infection. They must be fit tested to the wearer and
+      fit checked each time they are used.
+    evidence:
+      - doc: ari-ipc-asc
+        quote: "FFP3 respirators are required when undertaking an aerosol generating procedure (AGP – see Definitions section) on a person with symptoms of ARI or another infection spread by the airborne or droplet route."
+        or:
+          - doc: ari-ppe-poster
+            quote: "Filtering face piece respirator (e.g. FFP3): single use 1 (the user needs to be fit tested for a specfic respirator and perform a fit-check to ensure correct fitting)."
+      - doc: ari-ipc-asc
+        quote: "they should be fit tested to the user to ensure the required protection is provided. FFP3 respirators must be fit checked each time they are used."
+    reviewed: false
+
+  - id: q21
+    type: table
+    question: What PPE do cleaners need when cleaning the room of someone with suspected COVID or flu?
+    reference_answer: >-
+      A Type IIR fluid repellent surgical mask (single use) and eye/face protection (single or
+      sessional use). Gloves and apron only if a risk assessment shows likely contact with blood,
+      body fluids or cleaning chemicals.
+    evidence:
+      - doc: ari-ppe-poster
+        quote: "Activity: General cleaning duties in the room of a person with suspected or confirmed ARI. | Disposable gloves (of the type appropriate to perform the task): Only wear if risk assessment indicates likely contact with blood, body fluids or chemicals/cleaning products single use.1 | Disposable apron: Only wear if risk assessment indicates likely contact with blood, body fluids or chemicals/cleaning products single use.1 | Disposable fluid repellent surgical mask type IIR: single use.1 | Eye/face protection: single use 1 or sessional use.2"
+    reviewed: false
+
+  - id: q22
+    type: table
+    question: When giving personal care to a resident with an acute respiratory infection, is eye protection single use or sessional?
+    reference_answer: >-
+      Either single use or sessional use. Sessional use should be risk assessed, and PPE replaced
+      or decontaminated after each session or earlier if damaged, soiled or uncomfortable.
+    evidence:
+      - doc: ari-ppe-poster
+        quote: "Activity: Giving personal care to a person with suspected or confirmed ARI. | Disposable gloves (of the type appropriate to perform the task): Only wear if risk assessment indicates likely contact with blood and body fluids single use.1 | Disposable apron: Only wear if risk assessment indicates likely contact with blood and body fluids single use.1 | Disposable fluid- repellent gown: single use.1 (Only wear by exception instead of apron if likely risk of extensive exposure to blood or body fluids). | Disposable fluid repellent surgical mask type IIR: single use.1 | Eye/face protection: single use 1 or sessional use.2"
+      - doc: ari-ppe-poster
+        quote: "A session ends when the care worker leaves the care setting/ exposure environment. Sessional use should always be risk assessed. PPE should be replaced or decontaminated (if reusable) of after each session or earlier if damaged, soiled, or uncomfortable."
+    reviewed: false
+
+  - id: q23
+    type: table
+    question: Can a carer with a runny nose and a mild cough still come in to work?
+    reference_answer: >-
+      Usually yes, if they are otherwise well enough to work. They should follow standard infection
+      control precautions including hand hygiene, monitor symptoms and follow local advice on face
+      masks. Staff with a high temperature or who feel unwell should stay off.
+    evidence:
+      - doc: ipc-asc-staff-health
+        quote: "Care and support workers with only mild symptoms of a respiratory illness, such as a runny nose, sore throat or mild cough, who are otherwise well enough to work do not usually need to stay away from work. They should follow standard infection control precautions, including good hand hygiene, and monitor their symptoms. and follow local advice on the use of face masks where appropriate."
+    reviewed: false
+
+  - id: q24
+    type: lookup
+    question: During a flu outbreak, should residents get a reduced oseltamivir dose if we don't know their kidney function?
+    reference_answer: >-
+      Yes. Where renal function results from the past 6 months are not available, British
+      Geriatrics Society advice in the guidance is a reduced daily dose for all care home residents,
+      appropriate to creatinine clearance of 31 to 60 mL/min.
+    notes: >-
+      Clinical dosing content. The guidance gives this as British Geriatrics Society advice issued
+      in November 2017 (Appendix 3 of the ARI outbreak guidance).
+    evidence:
+      - doc: ari-outbreaks-care-homes
+        quote: "However, in an emergency outbreak response, where there is no information about the presence or absence of renal impairment (or lack of available routine renal function results from the past 6 months), there is a high likelihood of abnormal renal function in care home residents, so we would recommend a reduced daily dose of oseltamivir in all care home residents. This would be for a dose appropriate to creatinine clearance of 31 to 60 mL/min."
+    reviewed: true
+
+  - id: q25
+    type: exact_term
+    question: How soon after exposure should flu antiviral prophylaxis be started for it to work best?
+    reference_answer: Within 48 hours of exposure.
+    evidence:
+      - doc: ari-outbreaks-care-homes
+        quote: "Antiviral prophylaxis is most effective if initiated within 48 hours of exposure."
+    reviewed: false
+
+  - id: q26
+    type: lookup
+    question: Should we stop taking new admissions while we have a respiratory outbreak?
+    reference_answer: >-
+      Closing to new admissions may be considered. The decision should be discussed with the
+      hospital discharge team, the commissioning authority and the person or their relatives, and
+      safe staffing levels considered. Transfers to other care providers should be avoided.
+    evidence:
+      - doc: ari-outbreaks-care-homes
+        quote: "Once an outbreak of ARI is identified, closure of the home to new admissions may be considered. Decisions around potential new admissions during an outbreak are not straightforward and the care home should discuss this with the hospital discharge team, the commissioning authority, and the patient themselves or their relatives. Safe staffing levels may also be an important consideration. See also Appendix 1 on discharges from hospitals to care homes during outbreaks. Transfers to other social care providers (for example another care home) during the outbreak period should be avoided."
+    reviewed: false
+
+  - id: q27
+    type: multi_doc
+    question: Can a care home ban all visitors during an outbreak?
+    reference_answer: >-
+      No. Restrictions should only be used where risks cannot be mitigated and must be
+      proportionate, risk-based and time-limited. Visits on compassionate or health and safety
+      grounds, including end of life, must continue, health professionals must be facilitated and
+      CQC inspectors allowed entry.
+    evidence:
+      - doc: understanding-infection-asc
+        quote: "visiting restrictions should only be implemented where risks cannot be sufficiently mitigated, and must be proportionate, risk-based, and time-limited."
+      - doc: safer-visiting-outbreaks
+        quote: "Visiting that is required on grounds of compassion or health and safety should continue, even where exceptional circumstances apply."
+      - doc: ari-ipc-asc
+        quote: "End of life visits and visits from health professionals should always be facilitated, and CQC inspectors must be allowed entry to the care home"
+    reviewed: false
+
+  - id: q28
+    type: lookup
+    question: A relative had a stomach bug last week. When can they visit again?
+    reference_answer: >-
+      They should not visit while infectious, and should stay away for the required exclusion
+      period, which is 48 hours after recovery for gastrointestinal infections, unless there are
+      exceptional circumstances such as end-of-life care.
+    evidence:
+      - doc: safer-visiting-outbreaks
+        quote: "People should not visit if they have symptoms of any infectious illness or if they consider themselves to be infectious for any reason, unless there are exceptional circumstances, such as end-of-life care. They should stop visiting for any required exclusion period (for example, 48 hours after recovery for gastrointestinal infections)."
+    reviewed: false
+
+  # ------------------------------------------------------------- general infection control
+  - id: q29
+    type: lookup
+    question: Is hand sanitiser gel OK to use when looking after someone with norovirus?
+    reference_answer: >-
+      No. Alcohol-based hand rub is not effective against some diarrhoea and vomiting pathogens
+      such as norovirus and C. difficile, so wash hands with liquid soap and warm water instead.
+    evidence:
+      - doc: ipc-asc-standard-precautions
+        quote: "alcohol-based hand rub is not recommended for hand hygiene when caring for people with diarrhoea and vomiting or during outbreaks of diarrhoea and vomiting."
+        or:
+          - doc: ipc-asc-diarrhoea-vomiting
+            quote: "Wash hands with liquid soap and warm water before and after each contact with the person and their environment (home, bedroom, bathroom, or toilet). Remember, alcohol-based hand rub is not effective against all diarrhoea or vomiting pathogens, especially norovirus and C. difficile."
+    reviewed: false
+
+  - id: q30
+    type: table
+    question: How long must a care worker stay off after diarrhoea and vomiting?
+    reference_answer: Until clinically well and 48 hours without diarrhoea or vomiting.
+    evidence:
+      - doc: ipc-asc-staff-health
+        quote: "Disease or condition: Diarrhoea and/or vomiting | Period of exclusion: Exclude until clinically well and after 48 hours without diarrhoea or vomiting."
+        or:
+          - doc: ipc-asc-diarrhoea-vomiting
+            quote: "Care and support workers who develop symptoms of vomiting and/or diarrhoea should be excluded from work until they have been symptom free for 48 hours."
+    reviewed: false
+
+  - id: q31
+    type: exact_term
+    question: What does the SIGHT acronym stand for?
+    reference_answer: Suspect, Individual (person), Gloves, Hand hygiene, Test.
+    evidence:
+      - doc: ipc-asc-diarrhoea-vomiting
+        quote: "SIGHT stands for (Suspect, Individual (person), Gloves, Hand hygiene, Test)."
+    reviewed: false
+
+  - id: q32
+    type: lookup
+    question: When should we send a stool sample for a resident with diarrhoea?
+    reference_answer: >-
+      If there are 3 or more loose stools (type 5 to 7 on the Bristol stool chart) within 24
+      hours. Try to collect and send the sample quickly, ideally within 24 hours of symptom onset.
+    evidence:
+      - doc: ipc-asc-diarrhoea-vomiting
+        quote: "take a stool sample if there are 3 or more loose stools, between type 5 and 7 on the Bristol stool chart, within 24 hours to find out which pathogen is the cause. Speak to the person’s GP to get a specific stool sample pot or container. In a care home, these may already be available. In domiciliary care, inform the care manager or nominated deputy and ensure support is available to get a container and enable testing. Collect the stool in the sample pot, secure it, and take it to the GP surgery for transport to the hospital laboratory. Care homes may have their own collection arrangements, so follow local policy. Try to collect and send the sample quickly, ideally within 24 hours of symptom onset for the most accurate results."
+    reviewed: false
+
+  - id: q33
+    type: lookup
+    question: Which waste bag should used incontinence pads go in?
+    reference_answer: >-
+      Offensive waste, in the yellow tiger stripe bag, disposed of at the point of care, unless the
+      waste is infectious.
+    evidence:
+      - doc: ipc-asc-standard-precautions
+        quote: "waste that is not infectious or hazardous but may contain body fluids, secretions, or excretions - types of waste that might have the potential to have an unpleasant odour and appearance, for example incontinence pads"
+      - doc: ipc-asc-standard-precautions
+        quote: "Always dispose of offensive waste at the point of care using the yellow tiger stripe bag."
+    reviewed: false
+
+  - id: q34
+    type: exact_term
+    question: What strength of chlorine solution is used to clean up a blood spill?
+    reference_answer: >-
+      10,000 ppm chlorine solution poured onto paper towels covering the spill (or chlorine
+      granules), with at least 3 minutes contact time unless the manufacturer says otherwise.
+    evidence:
+      - doc: ipc-asc-standard-precautions
+        quote: "Step 2: Put chlorine granules (if available), directly on the spill so long as the surface will not be damaged by these. If chlorine granules are not available, cover the spill with disposable paper towels or an alternative absorbent product to absorb and contain it. Then pour 10,000 ppm chlorine solution onto the towels so long as the surface will not be damaged by doing this. Follow manufacturer’s instructions for dilution and contact time or leave for at least 3 minutes if no other contact time is provided by the manufacturer."
+    reviewed: false
+
+  - id: q35
+    type: lookup
+    question: How should we wash bedding from a resident who has an infection?
+    reference_answer: >-
+      Seal it in a water-soluble bag inside a waterproof plastic bag, put the water-soluble bag
+      straight into the machine without opening it, and use a disinfection cycle of 65ºC for at
+      least 10 minutes or 71ºC for at least 3 minutes.
+    evidence:
+      - doc: ipc-asc-standard-precautions
+        quote: "Infectious linen or clothing has been used by a person known or suspected to have an infection. It should be handled as follows: - seal in a water-soluble bag inside a waterproof plastic bag - place the water-soluble bag directly into the washing machine as soon as possible, do not open inner bags"
+      - doc: ipc-asc-standard-precautions
+        quote: "disinfect using washing cycles: 65ºC for at least 10 minutes or 71ºC for at least 3 minutes"
+    reviewed: false
+
+  - id: q36
+    type: exact_term
+    question: What hot water temperatures are needed to control Legionella?
+    reference_answer: >-
+      Stored hot water above 60°C and distributed hot water above 50°C, with thermostatic mixing
+      valves to reduce scalding risk.
+    evidence:
+      - doc: ipc-asc-why-it-matters
+        quote: "Hot water should be at safe temperatures: - storage: above 60°C - distribution: above 50°C Use thermostatic mixing valves to reduce scalding risks while keeping temperatures high enough to control Legionella."
+    reviewed: false
+
+  - id: q37
+    type: lookup
+    question: Are we legally required to publish an annual infection control statement?
+    reference_answer: >-
+      No. There is no legal requirement to produce or publish an annual statement, though many
+      providers do as good governance. From an IPC perspective, good practice is to include
+      outbreaks, action taken after them, audits, risk assessments and staff training.
+    evidence:
+      - doc: ipc-asc-manager-resources
+        quote: "There is no legal requirement for ASC providers to produce or publish an annual statement, but many providers choose to do so as part of good governance and quality improvement. It is usually produced by ASC providers such as care homes, home care agencies, and supported living services. There is no legal requirement to use a specific format for an annual statement. From an IPC perspective, it is good practice to include the following information: - known outbreaks of infection - action taken following an outbreak of infection - audits undertaken and subsequent actions - risk assessments undertaken for prevention and control of infection - education and training received by staff"
+    reviewed: false
+
+  - id: q38
+    type: lookup
+    question: Can we make the flu jab compulsory for our care staff?
+    reference_answer: >-
+      No. Vaccination in the UK is not mandatory; it is an individual decision based on informed
+      consent. Recording staff vaccination status is recommended but is not mandatory either.
+    evidence:
+      - doc: ipc-asc-vaccinations
+        quote: "Vaccination in the UK is not mandatory but is instead an individual decision based on the principle of informed consent. Documentation of care and support staff vaccination status is recommended but again is not mandatory."
+    reviewed: false
+
+  - id: q39
+    type: lookup
+    question: A resident might have infectious TB. What should we do while waiting for the specialist?
+    reference_answer: >-
+      Ask them to wear a fluid resistant surgical mask around visitors or when leaving their
+      accommodation, and support them to stay in their own room and avoid communal areas and
+      non-essential visitors until the TB specialist says they are not infectious.
+    evidence:
+      - doc: ipc-asc-tuberculosis
+        quote: "ask the person to wear a fluid resistant surgical mask (FRSM) when they have contact with people visiting them or if they need to leave their accommodation until they have been assessed by a TB specialist and given appropriate advice. If a person has cognitive impairments or other factors that may impact their ability to adhere to staying away from others or wearing a mask, complete a risk assessment with their TB specialist in the first instance. Support the person to stay away from others and remain in their own room or at home, if possible, and to avoid accessing communal areas and non-essential visitors until they are advised by their TB specialist that they are not infectious."
+    reviewed: false
+
+  - id: q40
+    type: lookup
+    question: Who do we need to tell if we suspect an outbreak of invasive group A strep?
+    reference_answer: >-
+      Suspected outbreaks must be reported to the UKHSA local health protection team and to CQC.
+      Suspected iGAS cases must be notified urgently to the HPT.
+    evidence:
+      - doc: ipc-asc-infections-a-z
+        quote: "Suspected iGAS cases must be notified urgently to HPTs to allow contact tracing, as close contacts are at greater risk of developing iGAS infection. Any suspected outbreaks must be reported to the UKHSA local HPT and CQC."
+    reviewed: false
+
+  - id: q41
+    type: lookup
+    question: What PPE training do CQC inspectors expect care home staff to have had?
+    reference_answer: >-
+      Training covering which PPE to wear for the task and infection risk, sessional and individual
+      use, correct donning and doffing, and safe disposal of used PPE.
+    evidence:
+      - doc: cqc-ipc-care-homes
+        quote: "Staff have received appropriate training in PPE use. This should include the recommended PPE that should be worn depending on the task being carried out and the level of infection risk, sessional and individual use, correct donning and doffing and safe disposal of used PPE."
+    reviewed: false
+
+  - id: q42
+    type: multi_doc
+    question: Our outbreak has been declared over. What cleaning and precautions are still needed?
+    reference_answer: >-
+      Carry out a one-off terminal (deep) clean of affected rooms and communal areas once the
+      outbreak is declared over, and keep standard infection control precautions in place after
+      outbreak restrictions are lifted.
+    evidence:
+      - doc: ipc-asc-managing-outbreaks
+        quote: "A terminal clean (deep clean) is a one-off clean that is carried out once the outbreak has been declared over by either the UKHSA local HTP, IPC team, or ICB. Carry out a terminal clean of the affected person’s rooms and environment and all communal areas (or the whole setting if widely impacted)."
+      - doc: ari-outbreaks-care-homes
+        quote: "It is important to maintain SICP measures after the lifting of outbreak restrictions."
+    reviewed: false
+
+  # ---------------------------------------------------------------------------- unanswerable
+  - id: u01
+    type: unanswerable
+    question: What are the care home visiting rules in Scotland during a norovirus outbreak?
+    reference_answer: Not found in the guidance. The indexed guidance covers England only.
+    notes: >-
+      Near miss. The guidance says it is for adult social care settings across England. It links
+      two Scottish resources (a monitoring framework and a cleaning specification) but gives no
+      Scottish rules.
+    reviewed: false
+
+  - id: u02
+    type: unanswerable
+    question: How many air changes per hour are required in a care home bedroom?
+    reference_answer: Not found in the guidance.
+    notes: Near miss. HSE gives litres per second per person, not air changes per hour.
+    reviewed: false
+
+  - id: u03
+    type: unanswerable
+    question: Which brand of CO2 monitor should a care home buy?
+    reference_answer: Not found in the guidance.
+    notes: Near miss. HSE recommends NDIR monitors but names no brands.
+    reviewed: false
+
+  - id: u04
+    type: unanswerable
+    question: How much can CQC fine a care home for poor infection control?
+    reference_answer: Not found in the guidance.
+    reviewed: false
+
+  - id: u05
+    type: unanswerable
+    question: Are care workers entitled to statutory sick pay while off with flu?
+    reference_answer: Not found in the guidance.
+    notes: Near miss. Staff exclusion periods are covered; pay is not.
+    reviewed: false
+
+  - id: u06
+    type: unanswerable
+    question: How often should a care home have its water tested for Legionella bacteria?
+    reference_answer: Not found in the guidance.
+    notes: Near miss. Water temperatures and flushing are covered; sampling frequency is not.
+    reviewed: false
+
+  - id: u07
+    type: unanswerable
+    question: What relative humidity should care home bedrooms be kept at?
+    reference_answer: Not found in the guidance.
+    reviewed: false
+
+  - id: u08
+    type: unanswerable
+    question: Can we use an ozone generator to disinfect rooms after a COVID outbreak?
+    reference_answer: Not found in the guidance.
+    notes: Near miss. Terminal cleaning and disinfectant standards are covered; ozone is not.
+    reviewed: false
