@@ -44,7 +44,7 @@ An evaluated RAG engine that answers questions about UK care home infection cont
 - Correctness and faithfulness are judged by the same model that writes the answers, which may favour its own answers. Citation recall, refusal counts and all retrieval metrics involve no judge.
 - Each answer was generated once; generation is not deterministic. Latencies are from a laptop CPU.
 
-The sections below cover the corpus, the ingestion, the golden set, every retrieval configuration tried, the answer evaluation, the chat UI, the API and pgvector.
+The sections below cover the corpus, the ingestion, the golden set, every retrieval configuration tried, the answer evaluation, the chat UI, the API and pgvector. [docs/decisions.md](docs/decisions.md) explains the decisions behind the project and what did not work.
 
 ## Status
 
