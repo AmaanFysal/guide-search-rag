@@ -2,10 +2,10 @@
  "strategy": "fixed",
  "retriever": "hybrid+ctx",
  "summary": {
-  "recall@5": 0.7976,
-  "recall@20": 0.8889,
-  "mrr@10": 0.6444,
-  "ndcg@10": 0.6812,
+  "recall@5": 0.797619,
+  "recall@20": 0.888888,
+  "mrr@10": 0.644445,
+  "ndcg@10": 0.681198,
   "latency_p50_ms": 10.82
  },
  "questions": [

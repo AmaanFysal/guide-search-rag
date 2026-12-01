@@ -2,9 +2,9 @@
  "strategy": "section",
  "retriever": "hybrid+ctx+rerank+cap3",
  "summary": {
-  "recall@5": 0.9365,
-  "recall@20": 0.9683,
-  "mrr@10": 0.8004,
+  "recall@5": 0.936507,
+  "recall@20": 0.968255,
+  "mrr@10": 0.800395,
   "ndcg@10": 0.8196,
   "latency_p50_ms": 1228.63
  },

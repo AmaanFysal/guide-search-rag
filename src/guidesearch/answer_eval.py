@@ -276,7 +276,7 @@ def summarise(results: list[QuestionEval]) -> dict:
 
     def mean(xs):
         xs = [x for x in xs if x is not None]
-        return round(statistics.fmean(xs), 4) if xs else None
+        return round(statistics.fmean(xs), 6) if xs else None
 
     gen_in = sum(r.answer.input_tokens for r in results)
     gen_out = sum(r.answer.output_tokens for r in results)

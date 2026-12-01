@@ -43,13 +43,13 @@ class RunResult:
         return {
             "strategy": self.strategy,
             "retriever": self.retriever,
-            "summary": {m: round(self.mean(m), 4) for m in metrics}
+            "summary": {m: round(self.mean(m), 6) for m in metrics}
             | {"latency_p50_ms": round(self.latency_p50_ms, 2)},
             "questions": [
                 {
                     "id": q.id,
                     "type": q.type,
-                    "metrics": {m: round(v, 4) for m, v in q.metrics.items()},
+                    "metrics": {m: round(v, 6) for m, v in q.metrics.items()},
                     "missed_evidence": q.missed,
                     "top5": q.ranked[:5],
                 }

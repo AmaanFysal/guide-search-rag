@@ -2,10 +2,10 @@
  "strategy": "section",
  "retriever": "bm25",
  "summary": {
-  "recall@5": 0.6548,
-  "recall@20": 0.8532,
-  "mrr@10": 0.5632,
-  "ndcg@10": 0.5986,
+  "recall@5": 0.654762,
+  "recall@20": 0.853174,
+  "mrr@10": 0.56316,
+  "ndcg@10": 0.59865,
   "latency_p50_ms": 0.66
  },
  "questions": [

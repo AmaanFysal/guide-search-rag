@@ -1,8 +1,50 @@
 # GuideSearch
 
-An evaluated RAG engine that answers questions about UK care home infection control and air quality guidance, with citations. It uses hybrid search (dense + BM25) and cross-encoder re-ranking, and every design choice is backed by a measured retrieval and answer metric.
+An evaluated RAG engine that answers questions about UK care home infection control and ventilation guidance, with citations. It searches 28 pages of official guidance from UKHSA, DHSC, HSE and CQC, answers with Claude from the top 5 passages only, and cites every statement. Each design choice was measured on a 50-question golden set.
 
 > Not clinical advice. Answers come only from the indexed public guidance and may be out of date.
+
+## Results
+
+**Retrieval** (42 answerable questions; R@k is the share of each question's evidence found in the top k):
+
+| Chunks | Retrieval | R@5 | R@20 | MRR@10 | nDCG@10 | p50 latency |
+| --- | --- | --- | --- | --- | --- | --- |
+| fixed | dense | 0.696 | 0.847 | 0.551 | 0.601 | 10 ms |
+| fixed | hybrid (dense + BM25, RRF) | 0.744 | 0.887 | 0.641 | 0.669 | 11 ms |
+| fixed | hybrid + headers + re-rank | 0.827 | 0.889 | 0.713 | 0.725 | 1.2 s |
+| section | dense | 0.776 | 0.952 | 0.633 | 0.678 | 10 ms |
+| section | hybrid (dense + BM25, RRF) | 0.810 | 0.944 | 0.665 | 0.718 | 12 ms |
+| section | **hybrid + headers + re-rank** | **0.931** | **0.968** | **0.800** | **0.822** | 1.2 s |
+
+"Headers" means the document title and section heading are indexed with each chunk; "re-rank" is a bge-reranker cross-encoder over the top 20. Section-aware chunks beat fixed 300-word windows in every configuration.
+
+**Answers** (full pipeline, all 50 questions):
+
+| Metric | Result |
+| --- | --- |
+| Out-of-scope questions declined | 8 of 8 (2 with the exact `NOT_FOUND` reply, 6 by saying the guidance does not cover it) |
+| In-scope questions wrongly declined | 0 of 42 |
+| Correctness against the reference answer (LLM judge) | 0.952 |
+| Evidence cited (citation recall) | 0.895 |
+| Claims supported by the retrieved passages (LLM judge) | 0.998; 47 of 48 answers fully supported |
+| Time per question | about 6 to 8 s on a laptop: 1 to 3 s search (varied between runs on the same code), about 5 s generation |
+| Cost per question | about $0.03 (Claude Opus 5.5) |
+
+**Findings**
+
+1. **Re-ranking pays off only together with contextual headers.** On section chunks, re-ranking the hybrid results moves R@5 from 0.810 to 0.833; adding the document title and section heading to each chunk first takes it to 0.931 and MRR@10 from 0.665 to 0.800. Many chunks do not name their own subject: a "Before you start" list on the outbreak reporting page never says "outbreak", and the cross-encoder can only match it once the title is in the text.
+2. **BM25 is not what finds exact terms here.** Dense retrieval alone already finds every `exact_term` question (NDIR, FFP3, 1500ppm, 10,000 ppm). BM25 helps only in the full pipeline on section chunks (0.931 against 0.871 without it), and not on fixed chunks (0.827 against 0.851).
+3. **Questions that need several documents are the remaining gap.** They reach R@5 0.597 and correctness 0.750, against 0.979 and 0.979 for single-passage lookups. The top 5 fills with chunks from the closest-matching document. A per-document cap and query decomposition raised the share of the right documents in the top 5 (0.736 to 0.903) but did not change answer correctness on the 6 such questions. The answers stay faithful in these cases: they say which part the retrieved guidance does not cover rather than filling the gap.
+
+**How far to trust these numbers**
+
+- The golden set has 50 questions; one question changes R@5 by about 0.024, so differences smaller than that are noise.
+- The questions were drafted by an LLM and checked against the source by an LLM in two passes (28 corrected). One question (q24) has been reviewed by a person.
+- Correctness and faithfulness are judged by the same model that writes the answers, which may favour its own answers. Citation recall, refusal counts and all retrieval metrics involve no judge.
+- Each answer was generated once; generation is not deterministic. Latencies are from a laptop CPU.
+
+The sections below cover the corpus, the ingestion, the golden set, every retrieval configuration tried, the answer evaluation, the chat UI, the API and pgvector.
 
 ## Status
 
@@ -164,16 +206,16 @@ With 42 questions, one question moving from found to not found changes R@5 by ab
 | fixed | bm25+ctx | 0.631 | 0.853 | 0.525 | 0.560 | 0.3 ms |
 | fixed | dense+ctx | 0.744 | 0.927 | 0.565 | 0.630 | 10 ms |
 | fixed | hybrid+ctx | 0.798 | 0.889 | 0.644 | 0.681 | 11 ms |
-| fixed | dense+ctx+rerank | 0.851 | 0.927 | 0.714 | 0.745 | 1.20 s |
+| fixed | dense+ctx+rerank | 0.851 | 0.927 | 0.713 | 0.745 | 1.20 s |
 | fixed | hybrid+rerank | 0.780 | 0.887 | 0.631 | 0.675 | 1.12 s |
 | fixed | hybrid+ctx+rerank | 0.827 | 0.889 | 0.713 | 0.725 | 1.20 s |
 | section | bm25 | 0.655 | 0.853 | 0.563 | 0.599 | 0.7 ms |
-| section | dense | 0.776 | 0.952 | 0.633 | 0.677 | 10 ms |
-| section | hybrid | 0.809 | 0.944 | 0.665 | 0.718 | 12 ms |
-| section | bm25+ctx | 0.684 | 0.877 | 0.564 | 0.610 | 0.7 ms |
-| section | dense+ctx | 0.770 | 0.932 | 0.703 | 0.730 | 11 ms |
-| section | hybrid+ctx | 0.816 | 0.968 | 0.677 | 0.727 | 11 ms |
-| section | dense+ctx+rerank | 0.871 | 0.932 | 0.765 | 0.790 | 1.18 s |
+| section | dense | 0.776 | 0.952 | 0.633 | 0.678 | 10 ms |
+| section | hybrid | 0.810 | 0.944 | 0.665 | 0.718 | 12 ms |
+| section | bm25+ctx | 0.685 | 0.877 | 0.564 | 0.610 | 0.7 ms |
+| section | dense+ctx | 0.770 | 0.933 | 0.703 | 0.730 | 11 ms |
+| section | hybrid+ctx | 0.815 | 0.968 | 0.678 | 0.727 | 11 ms |
+| section | dense+ctx+rerank | 0.871 | 0.933 | 0.765 | 0.790 | 1.18 s |
 | section | hybrid+rerank | 0.833 | 0.944 | 0.713 | 0.753 | 1.18 s |
 | section | **hybrid+ctx+rerank** | 0.931 | 0.968 | 0.800 | 0.822 | 1.20 s |
 
@@ -215,8 +257,8 @@ Multi-document questions have the lowest R@5 (0.597) and answer correctness (0.7
 | --- | --- | --- | --- | --- | --- | --- |
 | hybrid+ctx+rerank | 0.931 | 0.968 | 0.800 | 0.597 | 0.736 | 1.20 s |
 | +cap1 | 0.841 | 0.968 | 0.785 | 0.639 | 0.875 | 1.18 s |
-| +cap2 | 0.936 | 0.968 | 0.802 | 0.639 | 0.819 | 1.18 s |
-| +cap3 | 0.936 | 0.968 | 0.800 | 0.639 | 0.778 | 1.23 s |
+| +cap2 | 0.937 | 0.968 | 0.802 | 0.639 | 0.819 | 1.18 s |
+| +cap3 | 0.937 | 0.968 | 0.800 | 0.639 | 0.778 | 1.23 s |
 | +decomp | 0.919 | 0.956 | 0.800 | 0.514 | 0.861 | 1.20 s* |
 | +decomp+cap2 | 0.925 | 0.956 | 0.802 | 0.556 | 0.903 | 1.19 s* |
 
@@ -225,8 +267,8 @@ Multi-document questions have the lowest R@5 (0.597) and answer correctness (0.7
 Document-level R@5 counts an evidence piece as found when any chunk from its document is in the top 5, whatever the passage.
 
 - A cap of 2 per document is free and lets a second source into q09's top 5. A cap of 1 hurts single-document lookups that need two chunks.
-- Claude split 9 of the 42 answerable questions. Decomposition finds more of the right documents (document-level 0.736 to 0.903 with the cap), but often a different passage from the one labelled, so passage-level R@5 drops. For example, q42 now retrieves the ARI outbreak guidance, but not the labelled paragraph. A first version that fused the lists with RRF scored worse (R@5 0.817): it flattened the cross-encoder's ordering, and fusing a question with a rewording of itself moved good chunks out of the top 5.
-- On answers (run before the golden set corrections, which did not change these 6 questions' labels), the 6 multi-document questions scored the same correctness with `+decomp+cap2` as without (0.750; citation recall 0.431 to 0.472). q42 went from partial to full, q06 from full to partial (it lost the "even 10 minutes an hour" passage), and the rest were unchanged. q09's answer now covers windows, vents and fresh air in all areas rather than only visiting, but still misses the portable fans advice and stays partial.
+- Claude split 9 of the 42 answerable questions. Decomposition finds more of the right documents (document-level 0.736 to 0.903 with the cap), but often a different passage from the one labelled, so passage-level R@5 drops. For example, q42 now retrieves the ARI outbreak guidance, but not the labelled paragraph. A first version that fused the lists with RRF scored worse (R@5 0.817, measured before the golden set corrections): it flattened the cross-encoder's ordering, and fusing a question with a rewording of itself moved good chunks out of the top 5.
+- On answers (run before the golden set corrections, which extended quotes for q06, q14 and q42 but did not change these questions' reference answers), the 6 multi-document questions scored the same correctness with `+decomp+cap2` as without (0.750; citation recall 0.431 to 0.472). q42 went from partial to full, q06 from full to partial (it lost the "even 10 minutes an hour" passage), and the rest were unchanged. q09's answer now covers windows, vents and fresh air in all areas rather than only visiting, but still misses the portable fans advice and stays partial.
 
 With 6 questions, none of these differences is above noise, and decomposition adds an API call and a second or more per split question. The default pipeline stays `hybrid+ctx+rerank`; both options remain available. Results are in `results/retrieval/` and `results/answers/section-hybrid+ctx+rerank+decomp+cap2-subset.json`. Telling these options apart needs more multi-document questions in the golden set.
 

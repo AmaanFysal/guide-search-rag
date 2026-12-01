@@ -41,9 +41,9 @@ def test_summary_scores_refusals_and_judged_metrics():
         QuestionEval("u3", "unanswerable", False, answer(), None, judged("none", [], True)),
     ]
     s = summarise(results)
-    assert s["refusal_accuracy"] == round(2 / 3, 4)  # u1 NOT_FOUND, u3 declines in words
-    assert s["strict_refusal_accuracy"] == round(1 / 3, 4)
-    assert s["false_refusal_rate"] == round(1 / 3, 4)
+    assert s["refusal_accuracy"] == round(2 / 3, 6)  # u1 NOT_FOUND, u3 declines in words
+    assert s["strict_refusal_accuracy"] == round(1 / 3, 6)
+    assert s["false_refusal_rate"] == round(1 / 3, 6)
     assert s["correctness"] == 0.5  # (1 + 0.5 + 0) / 3
     assert s["faithfulness"] == 0.5  # (1 + 0.5 + 0) / 3 found answers
     assert s["by_type"]["table"]["correctness"] == 0.0

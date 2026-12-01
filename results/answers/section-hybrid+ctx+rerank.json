@@ -4,26 +4,26 @@
   "refusal_accuracy": 1.0,
   "strict_refusal_accuracy": 0.25,
   "false_refusal_rate": 0.0,
-  "correctness": 0.9524,
-  "citation_recall": 0.8948,
-  "faithfulness": 0.9977,
+  "correctness": 0.952381,
+  "citation_recall": 0.894841,
+  "faithfulness": 0.997685,
   "fully_faithful_share": 0.9792,
   "contradictions": 0,
   "by_type": {
    "exact_term": {
     "n": 7,
     "correctness": 1.0,
-    "citation_recall": 0.9286
+    "citation_recall": 0.928571
    },
    "lookup": {
     "n": 24,
-    "correctness": 0.9792,
-    "citation_recall": 0.9792
+    "correctness": 0.979167,
+    "citation_recall": 0.979167
    },
    "multi_doc": {
     "n": 6,
     "correctness": 0.75,
-    "citation_recall": 0.4306
+    "citation_recall": 0.430556
    },
    "table": {
     "n": 5,
