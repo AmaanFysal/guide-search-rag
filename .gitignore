@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env
+.DS_Store
+
+# Derived from data/raw by `guidesearch parse` and `guidesearch chunk`
+data/parsed/
+data/chunks/
+
+# Embedding cache and downloaded models
+data/index/
+.cache/
