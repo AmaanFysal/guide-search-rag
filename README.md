@@ -15,7 +15,7 @@ An evaluated RAG engine that answers questions about UK care home infection cont
 | Retrieval (dense, BM25, RRF fusion, cross-encoder re-ranking) and retrieval metrics | Done |
 | Generation with citations | Done |
 | Answer evaluation | Done: 50 questions, LLM judge (golden set LLM-checked; q24 reviewed by a person) |
-| Chat UI | Not started |
+| Chat UI (Streamlit) | Done |
 
 ## Quick start
 
@@ -27,6 +27,12 @@ uv sync
 
 ```bash
 uv run guidesearch ingest
+```
+
+To try it in a browser, put `ANTHROPIC_API_KEY=...` in a `.env` file in the repo root and run:
+
+```bash
+uv run streamlit run app/chat.py
 ```
 
 `ingest` runs the three stages below. Each can also be run on its own.
@@ -234,6 +240,19 @@ With 6 questions, none of these differences is above noise, and decomposition ad
 | Refusal fallback | Server-side `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`): if a safety classifier declines the request, the API re-runs it on a fallback model in the same call. `ask` reports when this happens. |
 
 The system prompt is in [generate.py](src/guidesearch/generate.py). It limits answers to the excerpts, asks for the guidance's own terms and numbers, and asks the model to say which part of a question the excerpts do not cover.
+
+## Chat UI
+
+[app/chat.py](app/chat.py) is a Streamlit page over the same pipeline as `guidesearch ask`, calling the `Generator` directly (no API layer yet). Styles are in [app/style.css](app/style.css) and the theme in [.streamlit/config.toml](.streamlit/config.toml).
+
+- The header says what the tool answers and shows the publishers it draws on (UKHSA / DHSC, HSE, CQC, with page counts). It shrinks once a question has been asked.
+- An empty page offers four example questions by topic, one of them deliberately out of scope.
+- Each question is shown as a heading with the answer in a card below. A badge says how many sections of guidance the answer is based on, or that the question is not covered.
+- Citation markers in the answer are links to the matching source card.
+- Source cards are grouped by section of the guidance: a publisher badge, the page and section name, each cited passage with its number (list items in the guidance shown on one line), and a link to that section.
+- Each answer shows search and generation time, tokens and the model. The page works at phone width.
+
+Search models load once per server process (about 5 seconds the first time). A typical answer takes about 1 second to search and 5 to 6 seconds to generate, and costs about 3 cents.
 
 ## Answer evaluation
 
