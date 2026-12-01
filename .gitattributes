@@ -1,0 +1,2 @@
+# Saved guidance pages and labels are data, not code: keep them out of GitHub language stats
+data/** linguist-vendored
