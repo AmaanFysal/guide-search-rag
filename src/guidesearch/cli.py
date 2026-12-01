@@ -141,12 +141,15 @@ def cmd_eval_retrieval(args: argparse.Namespace) -> None:
     embedder = Embedder(args.model, MODEL_CACHE) if needs_embedder else None
     encoder = CrossEncoder(args.rerank_model, MODEL_CACHE) if needs_encoder else None
     decomposer = _decomposer() if any("decomp" in r for r in args.retriever) else None
+    store = _vector_store(args.vector_store)
     runs: list[RunResult] = []
     for strategy in args.strategy:
         chunks = load_chunks(CHUNKS / f"{strategy}.jsonl")
         for name in args.retriever:
             cache = INDEX_CACHE / strategy
-            retriever = build_retriever(name, chunks, titles, embedder, encoder, cache, decomposer)
+            retriever = build_retriever(
+                name, chunks, titles, embedder, encoder, cache, decomposer, store
+            )
             run = evaluate(retriever, strategy, questions, chunks)
             runs.append(run)
             RESULTS.mkdir(parents=True, exist_ok=True)
@@ -172,6 +175,27 @@ def cmd_eval_retrieval(args: argparse.Namespace) -> None:
     print(f"\nPer-question results in {RESULTS.relative_to(ROOT)}/")
 
 
+def _vector_store(name: str | None = None):
+    """None for the in-memory store, or a pgvector store when asked for (by argument or
+    GUIDESEARCH_VECTOR_STORE=pgvector). DATABASE_URL defaults to the compose.yaml database."""
+    import os
+
+    name = name or os.environ.get("GUIDESEARCH_VECTOR_STORE", "memory")
+    if name == "memory":
+        return None
+    if name != "pgvector":
+        sys.exit(f"Unknown vector store {name!r}: use memory or pgvector")
+    from guidesearch.vectorstore import PgVectorStore, database_url
+
+    try:
+        return PgVectorStore()
+    except Exception as exc:  # psycopg raises several connection error types
+        sys.exit(
+            f"Could not connect to Postgres at {database_url()}: {exc}\n"
+            "Start it with `docker compose up -d`."
+        )
+
+
 def _decomposer():
     import anthropic
 
@@ -195,6 +219,7 @@ def build_generator(retriever_name: str = PIPELINE_RETRIEVER):
         CrossEncoder(cache_dir=MODEL_CACHE),
         INDEX_CACHE / PIPELINE_STRATEGY,
         _decomposer() if "decomp" in retriever_name else None,
+        _vector_store(),
     )
     return Generator(retriever, chunks, docs)
 
@@ -276,6 +301,14 @@ def cmd_eval_answers(args: argparse.Namespace) -> None:
     print(f"Per-question results in {out.relative_to(ROOT)}")
 
 
+def cmd_serve(args: argparse.Namespace) -> None:
+    import uvicorn
+
+    from guidesearch.api import create_app
+
+    uvicorn.run(create_app(), host=args.host, port=args.port)
+
+
 def cmd_ingest(args: argparse.Namespace) -> None:
     cmd_fetch(args)
     cmd_parse(args)
@@ -317,6 +350,11 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--retriever", nargs="+", choices=RETRIEVERS, default=list(RETRIEVERS))
     p.add_argument("--model", default="BAAI/bge-base-en-v1.5", help="embedding model")
     p.add_argument("--rerank-model", default="BAAI/bge-reranker-base", help="cross-encoder")
+    p.add_argument(
+        "--vector-store",
+        choices=["memory", "pgvector"],
+        help="where dense search runs (default: GUIDESEARCH_VECTOR_STORE, else memory)",
+    )
     p.set_defaults(func=cmd_eval_retrieval)
 
     p = sub.add_parser("ask", help="answer a question with citations (needs ANTHROPIC_API_KEY)")
@@ -329,6 +367,11 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--workers", type=int, default=4, help="parallel API calls")
     p.add_argument("--rejudge", action="store_true", help="re-run only the judge on saved answers")
     p.set_defaults(func=cmd_eval_answers)
+
+    p = sub.add_parser("serve", help="run the HTTP API (POST /ask, GET /health, docs at /docs)")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
+    p.set_defaults(func=cmd_serve)
 
     p = sub.add_parser("ingest", help="fetch, parse and chunk in one go")
     add_fetch_args(p)

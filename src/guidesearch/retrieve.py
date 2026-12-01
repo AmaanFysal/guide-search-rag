@@ -104,8 +104,9 @@ def _normalise(m: np.ndarray) -> np.ndarray:
 
 
 class DenseRetriever:
-    """Exact cosine search over an in-memory matrix. With about 1,000 chunks a brute-force
-    dot product takes well under a millisecond, so no ANN index is needed for evaluation."""
+    """Exact cosine search. By default over an in-memory matrix: with about 1,000 chunks a
+    brute-force dot product takes well under a millisecond. With a `store`, the same
+    embeddings are kept in Postgres (pgvector) and searched there."""
 
     def __init__(
         self,
@@ -113,16 +114,36 @@ class DenseRetriever:
         embedder: Embedder,
         titles: dict[str, str] | None = None,
         cache_dir: Path | None = None,
+        store=None,
     ):
         self.name = "dense" if titles is None else "dense+ctx"
         self.ids = [c.id for c in chunks]
         self.embedder = embedder
-        self.matrix = _cached_embeddings(self.ids, index_texts(chunks, titles), embedder, cache_dir)
+        texts = index_texts(chunks, titles)
+        self.matrix = _cached_embeddings(self.ids, texts, embedder, cache_dir)
+        self.store = store
+        if store is not None:
+            strategy = chunks[0].strategy if chunks else "none"
+            self.index_key = (
+                f"{strategy}:{embedder.model_name}:{_digest(self.ids, texts, embedder)}"
+            )
+            store.sync(self.index_key, self.ids, self.matrix)
 
     def search(self, query: str, k: int) -> list[str]:
-        scores = self.matrix @ self.embedder.embed_query(query)
+        qvec = self.embedder.embed_query(query)
+        if self.store is not None:
+            return self.store.search(self.index_key, qvec, k)
+        scores = self.matrix @ qvec
         order = np.argsort(-scores, kind="stable")[:k]
         return [self.ids[i] for i in order]
+
+
+def _digest(ids: list[str], texts: list[str], embedder: Embedder) -> str:
+    digest = hashlib.sha256()
+    digest.update(embedder.model_name.encode())
+    for cid, text in zip(ids, texts, strict=True):
+        digest.update(f"\0{cid}\0{text}".encode())
+    return digest.hexdigest()[:16]
 
 
 def _cached_embeddings(
@@ -131,11 +152,7 @@ def _cached_embeddings(
     """Embeddings are cached per model and per exact indexed text."""
     if cache_dir is None:
         return embedder.embed_passages(texts)
-    digest = hashlib.sha256()
-    digest.update(embedder.model_name.encode())
-    for cid, text in zip(ids, texts, strict=True):
-        digest.update(f"\0{cid}\0{text}".encode())
-    path = cache_dir / f"{digest.hexdigest()[:16]}.npy"
+    path = cache_dir / f"{_digest(ids, texts, embedder)}.npy"
     if path.exists():
         return np.load(path)
     matrix = embedder.embed_passages(texts)
@@ -223,6 +240,7 @@ def build_retriever(
     encoder: CrossEncoder | None = None,
     cache_dir: Path | None = None,
     decomposer=None,
+    store=None,
 ) -> Retriever:
     """Build a retriever from a name such as "dense", "bm25+ctx" or "hybrid+ctx+rerank+cap2"."""
     method, *flags = name.split("+")
@@ -235,7 +253,7 @@ def build_retriever(
     def dense() -> DenseRetriever:
         if embedder is None:
             raise ValueError(f"{name} needs an embedder")
-        return DenseRetriever(chunks, embedder, doc_titles, cache_dir)
+        return DenseRetriever(chunks, embedder, doc_titles, cache_dir, store)
 
     base: Retriever
     if method == "bm25":

@@ -1,0 +1,21 @@
+# Local Postgres with pgvector for the GuideSearch vector store.
+#   docker compose up -d
+# Credentials are for local development only; DATABASE_URL in .env.example matches them.
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg17
+    environment:
+      POSTGRES_USER: guidesearch
+      POSTGRES_PASSWORD: guidesearch
+      POSTGRES_DB: guidesearch
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guidesearch"]
+      interval: 2s
+      retries: 15
+
+volumes:
+  pgdata:

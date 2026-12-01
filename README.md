@@ -16,6 +16,8 @@ An evaluated RAG engine that answers questions about UK care home infection cont
 | Generation with citations | Done |
 | Answer evaluation | Done: 50 questions, LLM judge (golden set LLM-checked; q24 reviewed by a person) |
 | Chat UI (Streamlit) | Done |
+| HTTP API (FastAPI) | Done |
+| Vector store (pgvector) | Done; optional, same results as in-memory |
 
 ## Quick start
 
@@ -29,7 +31,7 @@ uv sync
 uv run guidesearch ingest
 ```
 
-To try it in a browser, put `ANTHROPIC_API_KEY=...` in a `.env` file in the repo root and run:
+Copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. To try it in a browser:
 
 ```bash
 uv run streamlit run app/chat.py
@@ -44,8 +46,9 @@ uv run streamlit run app/chat.py
 | `guidesearch chunk [--fixed-size 300 --fixed-overlap 50 --section-max 400]` | `data/parsed/` | `data/chunks/{fixed,section}.jsonl` |
 | `guidesearch golden` | `data/golden/questions.yaml`, parsed docs, chunks | Validation report only |
 | `guidesearch ask "question"` | chunks, Anthropic API | Answer with numbered citations, printed |
+| `guidesearch serve [--host --port]` | chunks, Anthropic API | HTTP API on port 8000 (see below) |
 | `guidesearch eval-answers [--retriever ... --ids ... --workers 4 --rejudge]` | golden set, Anthropic API | `results/answers/<strategy>-<retriever>.json` |
-| `guidesearch eval-retrieval [--strategy ... --retriever ... --model ... --rerank-model ...]` | golden set, chunks | `results/retrieval/<strategy>-<retriever>.json` |
+| `guidesearch eval-retrieval [--strategy ... --retriever ... --model ... --rerank-model ... --vector-store ...]` | golden set, chunks | `results/retrieval/<strategy>-<retriever>.json` |
 
 Raw downloads are committed so results are reproducible. `fetch` skips anything already in `lock.json` unless `--refresh` is passed. Parsed documents and chunks are rebuilt from raw and are git-ignored.
 
@@ -254,6 +257,31 @@ The system prompt is in [generate.py](src/guidesearch/generate.py). It limits an
 
 Search models load once per server process (about 5 seconds the first time). A typical answer takes about 1 second to search and 5 to 6 seconds to generate, and costs about 3 cents.
 
+## HTTP API
+
+`uv run guidesearch serve` starts a FastAPI app on `http://127.0.0.1:8000`, with interactive docs at `/docs`. It builds the same pipeline as `ask` once at startup.
+
+| Endpoint | Returns |
+| --- | --- |
+| `POST /ask` `{"question": "..."}` | `found`, `answer` (with `[n]` markers; empty if not found), `sources` (number, document, section path, publisher, link, verbatim passage and its character range), `retrieved` chunk ids, `model`, `timings`, `tokens` |
+| `GET /health` | Retriever name, vector store, number of chunks and documents |
+
+Questions must be 3 to 1,000 characters (422 otherwise). Anthropic errors map to 429 (rate limited), 502 (rejected key, connection or other upstream error) and 503 (no key configured). Retrieval runs under a lock because the local embedding and re-ranking models are shared; generation calls run in parallel. A typical request takes about 1 second to search and 3 to 6 seconds to generate.
+
+The chat UI calls the pipeline directly rather than through the API.
+
+## Vector store (pgvector)
+
+Dense search runs in memory by default. Setting `GUIDESEARCH_VECTOR_STORE=pgvector` (or `--vector-store pgvector` on `eval-retrieval`) runs it in Postgres with pgvector instead:
+
+```bash
+docker compose up -d
+```
+
+[compose.yaml](compose.yaml) starts `pgvector/pgvector:0.8.0-pg17` on port 5433 with local-only credentials; `DATABASE_URL` overrides the connection. Embeddings are still computed (and cached) locally. When a retriever is built, it writes its embedding set to a `chunk_embeddings` table keyed by chunk strategy, model and a hash of the indexed texts, unless that set is already there. Search is an exact scan ordered by cosine distance.
+
+Checked against the in-memory search for all 50 golden questions, on both chunk sets with and without headers: the top 50 results were identical in every case, and the full `hybrid+ctx+rerank` pipeline gave the same scores. pgvector added about 1 ms per query; most of the 11 ms for a dense query is embedding the question. No approximate index (HNSW) is used: at about 750 chunks an exact scan is fast enough, and an approximate index would make results depend on its parameters.
+
 ## Answer evaluation
 
 `uv run guidesearch eval-answers` answers all 50 golden questions with the pipeline above, then scores each answer. `--rejudge` re-runs only the judge on saved answers; `--ids` runs a subset.
@@ -306,6 +334,6 @@ Observations:
 - Answer results are one sample per question; generation is not deterministic (u02 returned `NOT_FOUND` in one manual run and a worded decline in another).
 - PyMuPDF 2.x pulls in `onnxruntime` and `pymupdf-layout` (about 100 MB) for a single PDF.
 
-## Planned stack
+## Stack
 
-Python, pgvector, BM25, bge-reranker, RAGAS or an LLM judge, FastAPI, Streamlit. Evaluation runs use an in-memory index; pgvector comes in with the API.
+Python, BM25 (rank-bm25), bge-base embeddings and bge-reranker via fastembed, Claude with the Citations API, an LLM judge, FastAPI, Streamlit, and optionally pgvector.
