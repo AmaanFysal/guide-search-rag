@@ -1,0 +1,154 @@
+# Source documents for the GuideSearch corpus.
+#
+# kind:
+#   govuk - a gov.uk page, fetched through the gov.uk Content API (clean body HTML with heading anchors)
+#   html  - any other web page; `selector` picks the main content element
+#   pdf   - a PDF file; citations use page numbers
+#
+# All sources are published under the Open Government Licence v3.0:
+# https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+#
+# `guidesearch fetch` downloads each entry to data/raw/ once and records its hash,
+# fetch time and the publisher's last-updated date in data/raw/lock.json.
+
+# drop_headings drops a heading and everything under it; drop_selectors removes page furniture.
+defaults:
+  govuk:
+    drop_selectors: [".gem-c-attachment"]  # embedded download cards (file size, translations)
+  html:
+    drop_headings: ["Related content", "Is this page useful?"]
+    drop_selectors: [".printable-version", ".hse-back-to-top__container"]
+
+documents:
+  # --- DHSC / UKHSA: Infection prevention and control (IPC) resource for adult social care ---
+  # Reorganised into separate chapters on 2026-10-28. Replaces the 2013 care home resource.
+  - id: ipc-asc-background
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/background-context-and-responsibilities-for-infection-prevention-and-control-ipc-in-adult-social-care-asc-settings
+  - id: ipc-asc-why-it-matters
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/why-infection-prevention-and-control-matters-in-adult-social-care
+  - id: ipc-asc-standard-precautions
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/standard-infection-control-precautions-in-adult-social-care
+  - id: ipc-asc-transmission-based-precautions
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/transmission-based-precautions-in-adult-social-care
+  - id: ipc-asc-fundamentals-of-care
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/fundamentals-of-care-which-help-prevent-infections-in-adult-social-care-settings
+  - id: ipc-asc-vaccinations
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/vaccinations-for-care-and-support-workers-and-people-accessing-care-and-support-in-adult-social-care
+  - id: ipc-asc-managing-outbreaks
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/managing-outbreaks-in-adult-social-care-settings
+  - id: ipc-asc-infections-a-z
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/infections-of-concern-in-adult-social-care-settings-a-z
+  - id: ipc-asc-tuberculosis
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/tuberculosis-tb-guidance-for-adult-social-care-settings
+  - id: ipc-asc-diarrhoea-vomiting
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/managing-suspected-infectious-diarrhoea-andor-vomiting-in-adult-social-care
+  - id: ipc-asc-clinical-interventions
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/essential-ipc-considerations-for-clinical-interventions-and-procedures-in-adult-social-care
+  - id: ipc-asc-staff-health
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/staff-health-and-managing-sickness-related-to-infection-in-adult-social-care
+  - id: ipc-asc-manager-resources
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/additional-information-and-resources-for-adult-social-care-managers
+  - id: ipc-asc-glossary
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/asc-ipc-guidance-glossary
+
+  # --- UKHSA: acute respiratory infection (ARI) ---
+  - id: ari-ipc-asc
+    publisher: UKHSA / DHSC
+    kind: govuk
+    url: https://www.gov.uk/government/publications/infection-prevention-and-control-in-adult-social-care-acute-respiratory-infection/infection-prevention-and-control-ipc-in-adult-social-care-acute-respiratory-infection-ari
+  - id: ari-ppe-poster
+    publisher: UKHSA / DHSC
+    kind: pdf
+    title: PPE requirements when caring for a person with suspected or confirmed acute respiratory infection (ARI)
+    url: https://assets.publishing.service.gov.uk/media/65ba62fcc75d300012ca0fd9/A3_PPE_requirements_table_FINAL.pdf
+  - id: ari-outbreaks-care-homes
+    publisher: UKHSA
+    kind: govuk
+    url: https://www.gov.uk/government/publications/acute-respiratory-disease-managing-outbreaks-in-care-homes/management-of-acute-respiratory-infection-outbreaks-in-care-homes-guidance
+  - id: ari-report-outbreak
+    publisher: UKHSA
+    kind: govuk
+    url: https://www.gov.uk/guidance/report-an-outbreak-of-acute-respiratory-infection-in-an-adult-social-care-setting
+  - id: safer-visiting-outbreaks
+    publisher: UKHSA
+    kind: govuk
+    url: https://www.gov.uk/guidance/supporting-safer-visiting-in-care-homes-during-infectious-illness-outbreaks
+  - id: understanding-infection-asc
+    publisher: UKHSA
+    kind: govuk
+    url: https://www.gov.uk/guidance/understanding-and-managing-infection-in-adult-social-care
+
+  # --- UKHSA: ventilation (referenced by the ARI guidance and by CQC; last updated 2022) ---
+  - id: ukhsa-ventilation-respiratory
+    publisher: UKHSA
+    kind: govuk
+    url: https://www.gov.uk/guidance/ventilation-to-reduce-the-spread-of-respiratory-infections-including-covid-19
+
+  # --- HSE: Ventilation in the workplace (general workplace guidance, not care-specific) ---
+  - id: hse-ventilation-overview
+    publisher: HSE
+    kind: html
+    selector: main#contentContainer
+    url: https://www.hse.gov.uk/ventilation/index.htm
+  - id: hse-ventilation-assessing-risk
+    publisher: HSE
+    kind: html
+    selector: main#contentContainer
+    url: https://www.hse.gov.uk/ventilation/assessing-the-risk-of-poor-ventilation.htm
+  - id: hse-ventilation-how-to-improve
+    publisher: HSE
+    kind: html
+    selector: main#contentContainer
+    url: https://www.hse.gov.uk/ventilation/how-to-improve-ventilation.htm
+  - id: hse-ventilation-temperature
+    publisher: HSE
+    kind: html
+    selector: main#contentContainer
+    url: https://www.hse.gov.uk/ventilation/keeping-a-comfortable-temperature.htm
+  - id: hse-ventilation-co2-monitors
+    publisher: HSE
+    kind: html
+    selector: main#contentContainer
+    url: https://www.hse.gov.uk/ventilation/using-co2-monitors.htm
+  - id: hse-ventilation-examples
+    publisher: HSE
+    kind: html
+    selector: main#contentContainer
+    url: https://www.hse.gov.uk/ventilation/examples-of-improving-ventilation.htm
+
+  # --- CQC ---
+  # The page is marked "under review" by CQC. Kept because it is the regulator's own view of
+  # what good IPC looks like during inspection.
+  - id: cqc-ipc-care-homes
+    publisher: CQC
+    kind: html
+    selector: main article .node__content
+    url: https://www.cqc.org.uk/guidance-regulation/adult-social-care/infection-prevention-control-care-homes

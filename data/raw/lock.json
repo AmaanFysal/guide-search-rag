@@ -1,0 +1,254 @@
+{
+  "ari-ipc-asc": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-in-adult-social-care-acute-respiratory-infection/infection-prevention-and-control-ipc-in-adult-social-care-acute-respiratory-infection-ari",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-in-adult-social-care-acute-respiratory-infection/infection-prevention-and-control-ipc-in-adult-social-care-acute-respiratory-infection-ari",
+    "title": "Infection prevention and control (IPC) in adult social care: acute respiratory infection (ARI)",
+    "source_updated_at": "2024-03-28T15:21:20+00:00",
+    "fetched_at": "2026-12-01T14:37:21+00:00",
+    "sha256": "ba287fdc7e66eb95a0cd6289fddc06c29e19391e3aa4b4f6f41af5bd31d234da",
+    "bytes": 98215
+  },
+  "ari-outbreaks-care-homes": {
+    "url": "https://www.gov.uk/government/publications/acute-respiratory-disease-managing-outbreaks-in-care-homes/management-of-acute-respiratory-infection-outbreaks-in-care-homes-guidance",
+    "final_url": "https://www.gov.uk/government/publications/acute-respiratory-disease-managing-outbreaks-in-care-homes/management-of-acute-respiratory-infection-outbreaks-in-care-homes-guidance",
+    "title": "Management of acute respiratory infection outbreaks in care homes guidance",
+    "source_updated_at": "2024-07-24T15:42:23+01:00",
+    "fetched_at": "2026-12-01T14:37:23+00:00",
+    "sha256": "0684be87df1734527eb4a2be35caf7eaadf676320136da5d2f713f01c231964f",
+    "bytes": 127495
+  },
+  "ari-ppe-poster": {
+    "url": "https://assets.publishing.service.gov.uk/media/65ba62fcc75d300012ca0fd9/A3_PPE_requirements_table_FINAL.pdf",
+    "final_url": "https://assets.publishing.service.gov.uk/media/65ba62fcc75d300012ca0fd9/A3_PPE_requirements_table_FINAL.pdf",
+    "title": null,
+    "source_updated_at": "Wed, 31 Jan 2024 15:10:52 GMT",
+    "fetched_at": "2026-12-01T14:37:22+00:00",
+    "sha256": "a8665762b882597b5cf2990601f32c1f1646092c6988fea6a7c149cb2e00b9fb",
+    "bytes": 173204
+  },
+  "ari-report-outbreak": {
+    "url": "https://www.gov.uk/guidance/report-an-outbreak-of-acute-respiratory-infection-in-an-adult-social-care-setting",
+    "final_url": "https://www.gov.uk/guidance/report-an-outbreak-of-acute-respiratory-infection-in-an-adult-social-care-setting",
+    "title": "Report an outbreak of acute respiratory infection in an adult social care setting",
+    "source_updated_at": "2026-09-11T13:14:06+01:00",
+    "fetched_at": "2026-12-01T14:37:23+00:00",
+    "sha256": "d8e1709386f62cca6629157991c2f6a63d243c402e04726d91f3cf5fc8619ba5",
+    "bytes": 16464
+  },
+  "cqc-ipc-care-homes": {
+    "url": "https://www.cqc.org.uk/guidance-regulation/adult-social-care/infection-prevention-control-care-homes",
+    "final_url": "https://www.cqc.org.uk/guidance-regulation/adult-social-care/infection-prevention-control-care-homes",
+    "title": null,
+    "source_updated_at": "Thu, 26 Nov 2026 09:44:30 GMT",
+    "fetched_at": "2026-12-01T14:37:29+00:00",
+    "sha256": "99482cb515587a78b17a6d9e0ed1dddc0da1d0eecbd2331dd0ebfa93af5bc2dd",
+    "bytes": 127793
+  },
+  "hse-ventilation-assessing-risk": {
+    "url": "https://www.hse.gov.uk/ventilation/assessing-the-risk-of-poor-ventilation.htm",
+    "final_url": "https://www.hse.gov.uk/ventilation/assessing-the-risk-of-poor-ventilation.htm",
+    "title": null,
+    "source_updated_at": "Thu, 29 Oct 2026 17:39:11 GMT",
+    "fetched_at": "2026-12-01T14:37:26+00:00",
+    "sha256": "38bc83f324e6532dc9d6defb9d3a138cd4add2903585296150ab05b289d80826",
+    "bytes": 41239
+  },
+  "hse-ventilation-co2-monitors": {
+    "url": "https://www.hse.gov.uk/ventilation/using-co2-monitors.htm",
+    "final_url": "https://www.hse.gov.uk/ventilation/using-co2-monitors.htm",
+    "title": null,
+    "source_updated_at": "Thu, 29 Oct 2026 17:39:15 GMT",
+    "fetched_at": "2026-12-01T14:37:27+00:00",
+    "sha256": "7df980374e4815a31a0bc1b544c32ade1fee5dc9acef62c5ed11748b79e553a7",
+    "bytes": 44404
+  },
+  "hse-ventilation-examples": {
+    "url": "https://www.hse.gov.uk/ventilation/examples-of-improving-ventilation.htm",
+    "final_url": "https://www.hse.gov.uk/ventilation/examples-of-improving-ventilation.htm",
+    "title": null,
+    "source_updated_at": "Thu, 29 Oct 2026 17:39:14 GMT",
+    "fetched_at": "2026-12-01T14:37:28+00:00",
+    "sha256": "c3570abf95b5b57aae7b0cbf0da8d3f3e0da3b229010266372913f8c0be81bc5",
+    "bytes": 40201
+  },
+  "hse-ventilation-how-to-improve": {
+    "url": "https://www.hse.gov.uk/ventilation/how-to-improve-ventilation.htm",
+    "final_url": "https://www.hse.gov.uk/ventilation/how-to-improve-ventilation.htm",
+    "title": null,
+    "source_updated_at": "Thu, 29 Oct 2026 17:39:14 GMT",
+    "fetched_at": "2026-12-01T14:37:26+00:00",
+    "sha256": "3b95a8c8440391ca765f3086cef2183ebf669517161704699282c40f93832b97",
+    "bytes": 41312
+  },
+  "hse-ventilation-overview": {
+    "url": "https://www.hse.gov.uk/ventilation/index.htm",
+    "final_url": "https://www.hse.gov.uk/ventilation/index.htm",
+    "title": null,
+    "source_updated_at": "Thu, 29 Oct 2026 17:39:14 GMT",
+    "fetched_at": "2026-12-01T14:37:25+00:00",
+    "sha256": "8b66682f4a2fc9596af04cc48329e5bdfeae8d5cae68165beb0a31241a2ae6af",
+    "bytes": 40333
+  },
+  "hse-ventilation-temperature": {
+    "url": "https://www.hse.gov.uk/ventilation/keeping-a-comfortable-temperature.htm",
+    "final_url": "https://www.hse.gov.uk/ventilation/keeping-a-comfortable-temperature.htm",
+    "title": null,
+    "source_updated_at": "Thu, 29 Oct 2026 17:39:14 GMT",
+    "fetched_at": "2026-12-01T14:37:27+00:00",
+    "sha256": "146b673dfacc6200ba1093720b6c95a34dc65b386f71803edfdb318487d30f6d",
+    "bytes": 38583
+  },
+  "ipc-asc-background": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/background-context-and-responsibilities-for-infection-prevention-and-control-ipc-in-adult-social-care-asc-settings",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/background-context-and-responsibilities-for-infection-prevention-and-control-ipc-in-adult-social-care-asc-settings",
+    "title": "Background, context and responsibilities for infection prevention and control (IPC) in adult social care (ASC) settings\u00a0",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:13+00:00",
+    "sha256": "ebc784719d243fe95117e66b483d98e0505e76172023ff79d9064705c437ea2e",
+    "bytes": 36045
+  },
+  "ipc-asc-clinical-interventions": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/essential-ipc-considerations-for-clinical-interventions-and-procedures-in-adult-social-care",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/essential-ipc-considerations-for-clinical-interventions-and-procedures-in-adult-social-care",
+    "title": "Essential IPC considerations for clinical interventions and procedures in adult social care\u200b\u00a0",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:19+00:00",
+    "sha256": "1193385813fea424c9b150c25d8e409525aaf2e13609160e943857eba2f97cf4",
+    "bytes": 38115
+  },
+  "ipc-asc-diarrhoea-vomiting": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/managing-suspected-infectious-diarrhoea-andor-vomiting-in-adult-social-care",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/managing-suspected-infectious-diarrhoea-andor-vomiting-in-adult-social-care",
+    "title": "Managing suspected infectious diarrhoea and/or vomiting in adult social care",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:18+00:00",
+    "sha256": "dc8bb161640f990839a896da3e5fe1033b0afe35fec9b49bfa9f01e9eff92cd7",
+    "bytes": 51137
+  },
+  "ipc-asc-fundamentals-of-care": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/fundamentals-of-care-which-help-prevent-infections-in-adult-social-care-settings",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/fundamentals-of-care-which-help-prevent-infections-in-adult-social-care-settings",
+    "title": "Fundamentals of care which help prevent infections in adult social care settings",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:16+00:00",
+    "sha256": "9ba1081518ac0ad20079378ba88d5b042818d8e1e0985647045a0787889d8fba",
+    "bytes": 30517
+  },
+  "ipc-asc-glossary": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/asc-ipc-guidance-glossary",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/asc-ipc-guidance-glossary",
+    "title": "ASC IPC guidance: glossary",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:21+00:00",
+    "sha256": "4b1e0387f0bcff0a090f5c8c2734a44cf57a78da086230603387c3f741eaee27",
+    "bytes": 37124
+  },
+  "ipc-asc-infections-a-z": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/infections-of-concern-in-adult-social-care-settings-a-z",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/infections-of-concern-in-adult-social-care-settings-a-z",
+    "title": "Infections of concern in adult social care settings: A\u2013Z",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:17+00:00",
+    "sha256": "5ecd5cd432b0a84163f502b2c160728095a1ffc642cb9780acb5c42bbae8d710",
+    "bytes": 47580
+  },
+  "ipc-asc-manager-resources": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/additional-information-and-resources-for-adult-social-care-managers",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/additional-information-and-resources-for-adult-social-care-managers",
+    "title": "Additional information and resources for adult social care managers",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:20+00:00",
+    "sha256": "70d9dbd669f58afb540fd1707dc6589b0726f90ecfa24fe0d6ba5e720aaeee78",
+    "bytes": 31592
+  },
+  "ipc-asc-managing-outbreaks": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/managing-outbreaks-in-adult-social-care-settings",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/managing-outbreaks-in-adult-social-care-settings",
+    "title": "Managing outbreaks in adult social care settings",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:17+00:00",
+    "sha256": "f664c47557b4129f185db6e4c87d86518d734bf7585a72ab55bcc1d9e88e985f",
+    "bytes": 40715
+  },
+  "ipc-asc-staff-health": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/staff-health-and-managing-sickness-related-to-infection-in-adult-social-care",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/staff-health-and-managing-sickness-related-to-infection-in-adult-social-care",
+    "title": "Staff health and managing sickness related to infection in adult social care",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:20+00:00",
+    "sha256": "d158b18a4215572b7cff280b6006a2b4350cd6f4632c41be896b9a33c4e79c19",
+    "bytes": 19131
+  },
+  "ipc-asc-standard-precautions": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/standard-infection-control-precautions-in-adult-social-care",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/standard-infection-control-precautions-in-adult-social-care",
+    "title": "Standard infection control precautions in adult social care",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:15+00:00",
+    "sha256": "95ac0e0475497115687d442d49bd346bef2401750a05e4e8636b3144c57245ef",
+    "bytes": 106635
+  },
+  "ipc-asc-transmission-based-precautions": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/transmission-based-precautions-in-adult-social-care",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/transmission-based-precautions-in-adult-social-care",
+    "title": "Transmission based precautions in adult social care",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:15+00:00",
+    "sha256": "a1c4a11affa5986f12152f932949fdf63da21fd653d9904dbcb093a5f46522f6",
+    "bytes": 19101
+  },
+  "ipc-asc-tuberculosis": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/tuberculosis-tb-guidance-for-adult-social-care-settings",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/tuberculosis-tb-guidance-for-adult-social-care-settings",
+    "title": "Tuberculosis (TB) guidance for adult social care settings",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:18+00:00",
+    "sha256": "0c57ae5e826a9c2b6b9920513d0d91caf9054231456ca9e5c6a1e4406f47d00f",
+    "bytes": 27046
+  },
+  "ipc-asc-vaccinations": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/vaccinations-for-care-and-support-workers-and-people-accessing-care-and-support-in-adult-social-care",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/vaccinations-for-care-and-support-workers-and-people-accessing-care-and-support-in-adult-social-care",
+    "title": "Vaccinations for care and support workers and people accessing\u00a0care and support  in adult social care",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:16+00:00",
+    "sha256": "5b4c534999bb287745bd4daeba5c2118ff8015f6d2ad98ccc0e1793ad08a5461",
+    "bytes": 22193
+  },
+  "ipc-asc-why-it-matters": {
+    "url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/why-infection-prevention-and-control-matters-in-adult-social-care",
+    "final_url": "https://www.gov.uk/government/publications/infection-prevention-and-control-ipc-in-adult-social-care-asc/why-infection-prevention-and-control-matters-in-adult-social-care",
+    "title": "Why infection prevention and control matters in adult social care",
+    "source_updated_at": "2026-10-28T09:30:00+00:00",
+    "fetched_at": "2026-12-01T14:37:14+00:00",
+    "sha256": "b7a84c2921a3f3f6df61a2eb4bab04540c6ac815bc14139607d55eeb20b787d6",
+    "bytes": 55463
+  },
+  "safer-visiting-outbreaks": {
+    "url": "https://www.gov.uk/guidance/supporting-safer-visiting-in-care-homes-during-infectious-illness-outbreaks",
+    "final_url": "https://www.gov.uk/guidance/supporting-safer-visiting-in-care-homes-during-infectious-illness-outbreaks",
+    "title": "Supporting safer visiting in care homes during infectious illness outbreaks",
+    "source_updated_at": "2024-04-15T00:00:00+01:00",
+    "fetched_at": "2026-12-01T14:37:24+00:00",
+    "sha256": "82451e0fd4360e2a67953aa5dec320d376054da6db1e036c82f094243c652473",
+    "bytes": 25151
+  },
+  "ukhsa-ventilation-respiratory": {
+    "url": "https://www.gov.uk/guidance/ventilation-to-reduce-the-spread-of-respiratory-infections-including-covid-19",
+    "final_url": "https://www.gov.uk/guidance/ventilation-to-reduce-the-spread-of-respiratory-infections-including-covid-19",
+    "title": "Ventilation to reduce the spread of respiratory infections, including COVID-19",
+    "source_updated_at": "2022-08-02T11:31:13+01:00",
+    "fetched_at": "2026-12-01T15:02:22+00:00",
+    "sha256": "bfa5fbd406a948f77724f87fd97f3f366735b2f7ead59a582e4c9b990f3af74c",
+    "bytes": 47141
+  },
+  "understanding-infection-asc": {
+    "url": "https://www.gov.uk/guidance/understanding-and-managing-infection-in-adult-social-care",
+    "final_url": "https://www.gov.uk/guidance/understanding-and-managing-infection-in-adult-social-care",
+    "title": "Understanding and managing infection in adult social care",
+    "source_updated_at": "2026-08-26T16:02:48+01:00",
+    "fetched_at": "2026-12-01T14:37:24+00:00",
+    "sha256": "f4ed1aadb885b162a2e8d4ff038daf65aa5047d1f6fffebb0d1eb1cab935bc7e",
+    "bytes": 35052
+  }
+}
