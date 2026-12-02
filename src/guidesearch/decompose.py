@@ -25,8 +25,10 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from guidesearch.generate import FALLBACK_BETA, MODEL
 from guidesearch.retrieve import Retriever
+
+# Splitting a question into search queries is a small task: the smallest model is enough.
+MODEL = "claude-haiku-5-5"
 
 DECOMPOSE_PROMPT = """\
 You turn a question into search queries for a search engine over UK guidance on infection \
@@ -34,11 +36,18 @@ prevention and control and ventilation in adult social care. The guidance comes 
 several publishers: UKHSA and DHSC (infection control, outbreaks, acute respiratory \
 infections, visiting), HSE (ventilation in workplaces generally) and CQC (inspection).
 
-If answering the question needs several different pieces of information, such as \
-separate parts of the question or advice likely to sit in different guidance documents, \
-write one short, focused query for each piece, up to 4. Use the words the guidance would \
-likely use. If the question is about one thing, return just one query: the question \
-itself, lightly reworded if that helps.
+Most questions ask about one thing. For those, return exactly one query: the question \
+itself, lightly reworded if that helps. Do not add rephrasings or related searches.
+
+Only when the question asks for two or more separate pieces of information, such as \
+distinct parts of the question or advice likely to sit in different guidance documents, \
+write one short query per piece, up to 4.
+
+Example, one thing: "What should a care home's outbreak plan include?" gives \
+["contents of a care home outbreak plan"].
+Example, two things: "How should we clean a room after a C. difficile infection, and when \
+can the resident use communal areas again?" gives ["cleaning a room after C. difficile \
+infection", "when a resident with C. difficile can return to communal areas"].
 
 <question>{question}</question>"""
 
@@ -64,14 +73,12 @@ class Decomposer:
         key = self._key(question)
         if key in self._cache:
             return self._cache[key]
-        response = self.client.beta.messages.parse(
+        response = self.client.messages.parse(
             model=MODEL,
             max_tokens=4000,
             output_config={"effort": "low"},
             messages=[{"role": "user", "content": DECOMPOSE_PROMPT.format(question=question)}],
             output_format=Queries,
-            betas=[FALLBACK_BETA],
-            fallbacks="default",
         )
         queries = [q.strip() for q in response.parsed_output.queries if q.strip()][:4]
         with self._lock:

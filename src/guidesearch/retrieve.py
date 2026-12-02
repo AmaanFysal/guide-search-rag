@@ -4,8 +4,8 @@ bm25     sparse keyword search
 dense    embedding cosine search
 hybrid   bm25 and dense fused with reciprocal rank fusion (RRF)
 +rerank  any of the above, with its top candidates re-scored by a cross-encoder
-+decomp  question split into focused sub-queries by Claude, each searched, then fused
-         with RRF (see decompose.py)
++decomp  question split into focused sub-queries by Claude, each searched, results taken
+         from each list in turn (see decompose.py)
 +capN    at most N chunks per document in the top results, so one document cannot
          crowd out the others (applied last)
 

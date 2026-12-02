@@ -2,11 +2,11 @@
  "strategy": "fixed",
  "retriever": "hybrid+ctx+rerank+decomp+cap2",
  "summary": {
-  "recall@5": 0.839286,
-  "recall@20": 0.912698,
-  "mrr@10": 0.729629,
-  "ndcg@10": 0.750781,
-  "latency_p50_ms": 1201.62
+  "recall@5": 0.791667,
+  "recall@20": 0.888889,
+  "mrr@10": 0.701852,
+  "ndcg@10": 0.719683,
+  "latency_p50_ms": 1142.21
  },
  "questions": [
   {
@@ -85,18 +85,20 @@
    "id": "q05",
    "type": "lookup",
    "metrics": {
-    "recall@5": 1.0,
-    "recall@20": 1.0,
-    "mrr@10": 0.5,
-    "ndcg@10": 0.6309
+    "recall@5": 0.0,
+    "recall@20": 0.0,
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
    },
-   "missed_evidence": [],
+   "missed_evidence": [
+    0
+   ],
    "top5": [
     "understanding-infection-asc:fixed:0001",
-    "hse-ventilation-overview:fixed:0001",
-    "ukhsa-ventilation-respiratory:fixed:0004",
+    "ipc-asc-standard-precautions:fixed:0009",
+    "ipc-asc-standard-precautions:fixed:0018",
     "cqc-ipc-care-homes:fixed:0016",
-    "ipc-asc-standard-precautions:fixed:0018"
+    "ukhsa-ventilation-respiratory:fixed:0004"
    ]
   },
   {
@@ -105,16 +107,16 @@
    "metrics": {
     "recall@5": 1.0,
     "recall@20": 1.0,
-    "mrr@10": 0.5,
-    "ndcg@10": 0.6241
+    "mrr@10": 0.333333,
+    "ndcg@10": 0.570642
    },
    "missed_evidence": [],
    "top5": [
     "ukhsa-ventilation-respiratory:fixed:0002",
-    "hse-ventilation-how-to-improve:fixed:0000",
     "ukhsa-ventilation-respiratory:fixed:0001",
-    "ipc-asc-standard-precautions:fixed:0009",
-    "hse-ventilation-temperature:fixed:0000"
+    "hse-ventilation-how-to-improve:fixed:0000",
+    "hse-ventilation-temperature:fixed:0000",
+    "hse-ventilation-assessing-risk:fixed:0001"
    ]
   },
   {
@@ -129,10 +131,10 @@
    "missed_evidence": [],
    "top5": [
     "ipc-asc-standard-precautions:fixed:0010",
-    "ipc-asc-standard-precautions:fixed:0009",
+    "ipc-asc-standard-precautions:fixed:0011",
     "ukhsa-ventilation-respiratory:fixed:0003",
-    "ari-ipc-asc:fixed:0030",
-    "ukhsa-ventilation-respiratory:fixed:0004"
+    "ukhsa-ventilation-respiratory:fixed:0004",
+    "ari-outbreaks-care-homes:fixed:0033"
    ]
   },
   {
@@ -142,15 +144,15 @@
     "recall@5": 1.0,
     "recall@20": 1.0,
     "mrr@10": 0.5,
-    "ndcg@10": 0.6309
+    "ndcg@10": 0.63093
    },
    "missed_evidence": [],
    "top5": [
     "ipc-asc-standard-precautions:fixed:0009",
     "ipc-asc-standard-precautions:fixed:0010",
     "ukhsa-ventilation-respiratory:fixed:0001",
-    "hse-ventilation-how-to-improve:fixed:0000",
-    "ukhsa-ventilation-respiratory:fixed:0003"
+    "ukhsa-ventilation-respiratory:fixed:0003",
+    "hse-ventilation-how-to-improve:fixed:0000"
    ]
   },
   {
@@ -160,7 +162,7 @@
     "recall@5": 0.25,
     "recall@20": 0.5,
     "mrr@10": 1.0,
-    "ndcg@10": 0.5205
+    "ndcg@10": 0.529436
    },
    "missed_evidence": [
     0,
@@ -169,27 +171,27 @@
    "top5": [
     "ari-outbreaks-care-homes:fixed:0033",
     "ari-outbreaks-care-homes:fixed:0032",
-    "ukhsa-ventilation-respiratory:fixed:0001",
-    "ukhsa-ventilation-respiratory:fixed:0002",
-    "ipc-asc-standard-precautions:fixed:0009"
+    "ari-ipc-asc:fixed:0035",
+    "ari-ipc-asc:fixed:0019",
+    "ipc-asc-transmission-based-precautions:fixed:0002"
    ]
   },
   {
    "id": "q10",
    "type": "lookup",
    "metrics": {
-    "recall@5": 1.0,
+    "recall@5": 0.0,
     "recall@20": 1.0,
-    "mrr@10": 0.5,
-    "ndcg@10": 0.6309
+    "mrr@10": 0.0,
+    "ndcg@10": 0.0
    },
    "missed_evidence": [],
    "top5": [
     "ukhsa-ventilation-respiratory:fixed:0001",
-    "ukhsa-ventilation-respiratory:fixed:0004",
-    "ipc-asc-standard-precautions:fixed:0010",
-    "ipc-asc-standard-precautions:fixed:0009",
-    "hse-ventilation-overview:fixed:0000"
+    "ukhsa-ventilation-respiratory:fixed:0005",
+    "hse-ventilation-assessing-risk:fixed:0001",
+    "hse-ventilation-temperature:fixed:0000",
+    "hse-ventilation-how-to-improve:fixed:0000"
    ]
   },
   {
@@ -199,7 +201,7 @@
     "recall@5": 1.0,
     "recall@20": 1.0,
     "mrr@10": 1.0,
-    "ndcg@10": 0.8772
+    "ndcg@10": 0.877215
    },
    "missed_evidence": [],
    "top5": [
@@ -234,8 +236,8 @@
    "metrics": {
     "recall@5": 0.5,
     "recall@20": 1.0,
-    "mrr@10": 0.3333,
-    "ndcg@10": 0.3066
+    "mrr@10": 0.333333,
+    "ndcg@10": 0.306574
    },
    "missed_evidence": [],
    "top5": [
@@ -292,7 +294,7 @@
     "recall@5": 1.0,
     "recall@20": 1.0,
     "mrr@10": 0.5,
-    "ndcg@10": 0.6309
+    "ndcg@10": 0.63093
    },
    "missed_evidence": [],
    "top5": [
@@ -330,7 +332,7 @@
     "recall@5": 1.0,
     "recall@20": 1.0,
     "mrr@10": 0.5,
-    "ndcg@10": 0.6309
+    "ndcg@10": 0.63093
    },
    "missed_evidence": [],
    "top5": [
@@ -347,7 +349,7 @@
    "metrics": {
     "recall@5": 1.0,
     "recall@20": 1.0,
-    "mrr@10": 0.3333,
+    "mrr@10": 0.333333,
     "ndcg@10": 0.5
    },
    "missed_evidence": [],
@@ -371,10 +373,10 @@
    "missed_evidence": [],
    "top5": [
     "ari-ipc-asc:fixed:0016",
+    "ipc-asc-standard-precautions:fixed:0017",
     "ipc-asc-glossary:fixed:0010",
     "ari-ipc-asc:fixed:0015",
-    "ipc-asc-standard-precautions:fixed:0017",
-    "ipc-asc-glossary:fixed:0005"
+    "ari-ppe-poster:fixed:0001"
    ]
   },
   {
@@ -384,7 +386,7 @@
     "recall@5": 1.0,
     "recall@20": 1.0,
     "mrr@10": 0.2,
-    "ndcg@10": 0.3869
+    "ndcg@10": 0.386853
    },
    "missed_evidence": [],
    "top5": [
@@ -474,7 +476,7 @@
     "recall@5": 1.0,
     "recall@20": 1.0,
     "mrr@10": 0.5,
-    "ndcg@10": 0.6309
+    "ndcg@10": 0.63093
    },
    "missed_evidence": [],
    "top5": [
@@ -490,7 +492,7 @@
    "type": "multi_doc",
    "metrics": {
     "recall@5": 0.0,
-    "recall@20": 0.3333,
+    "recall@20": 0.333333,
     "mrr@10": 0.0,
     "ndcg@10": 0.0
    },
@@ -512,8 +514,8 @@
    "metrics": {
     "recall@5": 0.0,
     "recall@20": 1.0,
-    "mrr@10": 0.1111,
-    "ndcg@10": 0.301
+    "mrr@10": 0.111111,
+    "ndcg@10": 0.30103
    },
    "missed_evidence": [],
    "top5": [
@@ -531,7 +533,7 @@
     "recall@5": 1.0,
     "recall@20": 1.0,
     "mrr@10": 0.5,
-    "ndcg@10": 0.6309
+    "ndcg@10": 0.63093
    },
    "missed_evidence": [],
    "top5": [
@@ -548,8 +550,8 @@
    "metrics": {
     "recall@5": 0.0,
     "recall@20": 1.0,
-    "mrr@10": 0.1667,
-    "ndcg@10": 0.3562
+    "mrr@10": 0.166667,
+    "ndcg@10": 0.356207
    },
    "missed_evidence": [],
    "top5": [
@@ -698,10 +700,10 @@
    "missed_evidence": [],
    "top5": [
     "ipc-asc-vaccinations:fixed:0004",
-    "ipc-asc-vaccinations:fixed:0005",
-    "ari-ipc-asc:fixed:0005",
     "ari-ipc-asc:fixed:0006",
-    "ari-outbreaks-care-homes:fixed:0039"
+    "ipc-asc-vaccinations:fixed:0000",
+    "ari-outbreaks-care-homes:fixed:0015",
+    "ari-ipc-asc:fixed:0008"
    ]
   },
   {
@@ -747,7 +749,7 @@
     "recall@5": 1.0,
     "recall@20": 1.0,
     "mrr@10": 0.5,
-    "ndcg@10": 0.6309
+    "ndcg@10": 0.63093
    },
    "missed_evidence": [],
    "top5": [
@@ -765,7 +767,7 @@
     "recall@5": 0.5,
     "recall@20": 0.5,
     "mrr@10": 1.0,
-    "ndcg@10": 0.6131
+    "ndcg@10": 0.613147
    },
    "missed_evidence": [
     1
@@ -773,9 +775,9 @@
    "top5": [
     "ipc-asc-managing-outbreaks:fixed:0011",
     "ipc-asc-managing-outbreaks:fixed:0012",
+    "ari-outbreaks-care-homes:fixed:0024",
     "ipc-asc-transmission-based-precautions:fixed:0005",
-    "ari-ipc-asc:fixed:0030",
-    "ari-outbreaks-care-homes:fixed:0025"
+    "safer-visiting-outbreaks:fixed:0001"
    ]
   }
  ]
