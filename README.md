@@ -6,6 +6,11 @@ An evaluated RAG engine that answers questions about UK care home infection cont
 
 > Not clinical advice. Answers come only from the indexed public guidance and may be out of date.
 
+<p align="center">
+  <img src="docs/images/chat-answer.png" width="720" alt="GuideSearch answering 'Where should I put a CO2 monitor in a lounge?' with numbered citations and a source card showing the quoted HSE guidance">
+</p>
+<p align="center"><em>An answer in the chat UI: every statement carries a citation marker that links to the quoted passage below it.</em></p>
+
 ## Results
 
 **Retrieval** (42 answerable questions; R@k is the share of each question's evidence found in the top k):
@@ -298,6 +303,12 @@ The system prompt is in [generate.py](src/guidesearch/generate.py). It limits an
 - Citation markers in the answer are links to the matching source card.
 - Source cards are grouped by section of the guidance: a publisher badge, the page and section name, each cited passage with its number (list items in the guidance shown on one line), and a link to that section.
 - Each answer shows search and generation time, tokens and the model. The page works at phone width.
+
+<p align="center">
+  <img src="docs/images/chat-home.png" width="49%" alt="Start page with the publisher badges and four example questions by topic">
+  <img src="docs/images/chat-loading.png" width="49%" alt="The question shown with a spinner while the answer is generated">
+</p>
+<p align="center"><em>Start page with example questions, and the loading state.</em></p>
 
 Search models load once per server process (about 5 seconds the first time). A typical answer takes about 1 second to search and 5 to 6 seconds to generate, and costs about 3 cents.
 
