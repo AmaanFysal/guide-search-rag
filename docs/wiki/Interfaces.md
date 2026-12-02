@@ -28,6 +28,8 @@ Questions must be 3 to 1,000 characters (422 otherwise). Anthropic errors map to
 
 Retrieval runs under a lock because the local embedding and re-ranking models are shared; generation calls run in parallel.
 
+[RiskCrew](https://github.com/AmaanFysal/risk-crew-agents) is the first client: it sends up to four questions per report to `/ask` and treats `found: false` as an answer to report, not an error. During RiskCrew's evals the Anthropic credit behind the shared key ran out, and from then on `/ask` returned 502, which RiskCrew declared as missing guidance.
+
 ## pgvector
 
 ```bash

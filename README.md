@@ -53,6 +53,10 @@ Sonnet scored the same correctness as Opus on every one of the 50 questions, at 
 
 Sources are fetched (gov.uk through its Content API), parsed into text with heading sections, and chunked by section. Each piece of golden evidence is a verbatim quote resolved to a character range, so the same labels score any chunking strategy. A question is searched with BM25 and dense embeddings (`bge-base-en-v1.5`), fused with reciprocal rank fusion, and the top 20 are re-ranked (`bge-reranker-base`), all on CPU. The top 5 go to Claude Sonnet 5.5 with the Citations API, whose citations map back to document ranges, so citation accuracy is checked without a judge.
 
+## Used by
+
+[RiskCrew](https://github.com/AmaanFysal/risk-crew-agents), project 02, calls the HTTP API below as its guidance researcher. Its weekly air quality report for a care home cites what GuideSearch returns for each recommended action, and reports the questions GuideSearch cannot answer (indoor PM2.5, humidity in bathrooms) as not covered by the guidance.
+
 ## Quick start
 
 Requires [uv](https://docs.astral.sh/uv/). Python 3.12 is pinned.
