@@ -42,9 +42,9 @@ The first draft had a clear pattern of error: reference answers that said more t
 
 These errors matter in a specific way. The answer judge scores responses against the reference answer, so an invented fact in the reference becomes a fact the system is penalised for not inventing.
 
-Two review passes, both checking every sentence against the source, corrected 28 questions. Most fixes extended a quote to cover the sentence the reference relied on. One question I had planned as "unanswerable", about reduced oseltamivir doses, turned out to be answered by an appendix of the outbreak guidance, so it became an ordinary question. It is also the one question a person has reviewed.
+Two review passes, both checking every sentence against the source, corrected 28 questions. Most fixes extended a quote to cover the sentence the reference relied on. One question I had planned as "unanswerable", about reduced oseltamivir doses, turned out to be answered by an appendix of the outbreak guidance, so it became an ordinary question.
 
-A model checking its own drafts is not an independent review, so the `reviewed` flag stayed false until a person had been through the set. That happened last: every question was read on a review page that showed each quote in its surrounding source text, and all 50 were approved as corrected.
+A model checking its own drafts is not an independent review, so the `reviewed` flag stayed false until I had been through the set myself. I read every question on a small review page that showed each quote in its surrounding source text, next to the corrected reference answer. The LLM passes had already made the corrections; I approved all 50 without further changes.
 
 ## Retrieval: what the measurements showed
 
@@ -62,9 +62,11 @@ Three results were not what I expected.
 
 Questions that need two or more documents never got good. Recall at 5 stayed around 0.6, against 0.98 for single-passage lookups. The cause was visible in the rankings: the top 5 fills up with chunks from whichever document matches best, and the second source never gets a slot.
 
-I tried two fixes. A per-document cap (no more than two chunks from one document in the top 5) helped one question slightly. Query decomposition, where Claude splits the question into separate searches, was more interesting. My first version merged the result lists with reciprocal rank fusion and made things worse overall (0.817 against 0.919 at the time). It flattened the re-ranker's ordering, and for most questions the model returned a single reworded query, so fusing the question with a near copy of itself just shuffled good results. A second version that only decomposes when there are several parts, and takes results from each list in turn, did better.
+I tried two fixes. A per-document cap (no more than two chunks from one document in the top 5) helped one question slightly. Query decomposition, where a model splits the question into separate searches, was more interesting. My first version merged the result lists with reciprocal rank fusion and made things worse overall (0.817 against 0.919 at the time). It flattened the re-ranker's ordering, and for most questions the model returned a single reworded query, so fusing the question with a near copy of itself just shuffled good results. A second version that only decomposes when there are several parts, and takes results from each list in turn, did better.
 
-Even then, the passage-level score went down while the right documents came up more often (from 74% to 90% of the needed documents in the top 5). Decomposition found the right guidance but often a different paragraph from the one I had labelled. Answer correctness on the six multi-document questions did not move. I kept both options available but out of the default pipeline. Six questions are too few to tell these options apart, so this remains unresolved rather than settled.
+Splitting a question is a small job, so I moved it from Opus to Haiku. With the same prompt, Haiku split 40 of 42 questions, mostly into rephrasings of the same question. A firmer instruction that most questions are about one thing, with one short example of each case, brought that down to the three questions that genuinely ask two things. I made sure neither example was a golden question; my first attempt at the examples reused one word for word, which would have leaked the test into the prompt.
+
+Even then, decomposition did not improve multi-document retrieval beyond what the cap alone does, though together they brought more of the right documents into the top 5 (from 74% to 90%). It often found the right guidance but a different paragraph from the one I had labelled. On the six multi-document questions, answer correctness moved from 0.750 to 0.833, which is one question. I kept both options available but out of the default pipeline. Six questions are too few to tell these options apart, so this remains unresolved rather than settled.
 
 ## Generation: the model declines in its own way
 
@@ -74,6 +76,8 @@ The system prompt told the model to reply with exactly `NOT_FOUND` when the exce
 
 Faithfulness ended up high: 47 of 48 answers had every claim supported by the passages they were given. The one exception is telling. When declining a question about ozone generators, the model added "check with your local Health Protection Team", which is reasonable advice that no passage contains. The failures are additions made out of helpfulness, not wrong facts.
 
+I built the pipeline with Opus answering, then ran Sonnet 5.5 on the same 50 questions with Opus still judging. Sonnet matched Opus's correctness on every question, cited slightly more of the evidence, used the exact `NOT_FOUND` reply more often (5 of 8 against 2), and took 2.9 seconds instead of 5.0 at under half the cost. On this task the larger model buys nothing measurable.
+
 ## What failed in the evaluation itself
 
 Three of my own mistakes changed the numbers and were found only by looking at individual results.
@@ -82,7 +86,7 @@ Three of my own mistakes changed the numbers and were found only by looking at i
 
 **Double rounding.** Results were saved rounded to four decimal places and shown rounded to three. For 11 figures that rounded the wrong way: section hybrid recall at 5 is 34/42 = 0.8095..., stored as 0.8095 and shown as 0.809 instead of 0.810. A reviewer spotted the one figure; checking it showed the pattern across the files. Summaries are now stored at full precision.
 
-**Estimates.** I quoted about $2 for the first full answer evaluation; it cost $2.58, and re-judging after the judge fix added $1.17. Across all runs and manual tests the project spent about $7 to $8 on API calls. Search latency also varied between runs on the same code, from 1.2 to 3.0 seconds per question, which is why the README gives a range.
+**Cost and timing.** A full answer evaluation costs about $2.60 with Opus answering, and re-judging after the judge fix cost another $1.17. Search latency varied between runs on the same code, from 1.2 to 3.0 seconds per question, which is why the README gives a range rather than one number.
 
 There is also a limit I could not fix. The judge is the same model that writes the answers, and may favour its own style. Citation recall, refusal counts and every retrieval metric avoid this because they involve no judge, which is part of why the character-range labelling was worth its cost.
 
@@ -90,7 +94,7 @@ There is also a limit I could not fix. The judge is the same model that writes t
 
 The chat UI was built after the evaluation was finished, so it could only show the pipeline, not change it. Its first version listed the same page title eight times for eight citations from one page, and quotes from bulleted lists in the guidance turned into lists with large gaps between items. While an answer was loading, the previous screen's example questions stayed visible, greyed out, under the spinner; that took three attempts to fix, because Streamlit keeps the previous screen's elements until a run completes and the answer area was inheriting the example grid's slot. A badge reading "Answered from 2 sections" also appeared on answers that were declining the question, and was reworded.
 
-I added the FastAPI service and pgvector to round out the stack, and expected neither to change the results. They did not. pgvector returned exactly the same top 50 as the in-memory search for every golden question on every index. I kept it as an exact scan with no approximate index: at 750 chunks that is fast enough, and an approximate index would make the results depend on its tuning parameters.
+The FastAPI service exists so the pipeline can be used by something other than the chat page. pgvector is the path past in-memory search: at 750 chunks a NumPy dot product is plenty, but a larger corpus, or several app instances sharing one index, needs a database. I kept it optional and checked that it changes nothing: it returned exactly the same top 50 as the in-memory search for every golden question on every index. It uses an exact scan with no approximate index, so the results do not depend on index tuning.
 
 ## What the numbers can and cannot support
 
