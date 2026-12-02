@@ -47,7 +47,7 @@ An evaluated RAG engine that answers questions about UK care home infection cont
 **How far to trust these numbers**
 
 - The golden set has 50 questions; one question changes R@5 by about 0.024, so differences smaller than that are noise.
-- The questions were drafted by an LLM and checked against the source by an LLM in two passes (28 corrected). One question (q24) has been reviewed by a person.
+- The questions were drafted by an LLM, checked against the source by an LLM in two passes (28 corrected), then reviewed by a person, who approved all 50.
 - Correctness and faithfulness are judged by the same model that writes the answers, which may favour its own answers. Citation recall, refusal counts and all retrieval metrics involve no judge.
 - Each answer was generated once; generation is not deterministic. Latencies are from a laptop CPU.
 
@@ -60,10 +60,10 @@ The sections below cover the corpus, the ingestion, the golden set, every retrie
 | Corpus manifest and fetch | Done |
 | Parsing (gov.uk, HTML, PDF) | Done |
 | Chunking (fixed, section-aware) | Done |
-| Golden question set | 50 questions; checked against the source by an LLM and corrected; q24 reviewed by a person |
+| Golden question set | 50 questions; checked against the source by an LLM and corrected; all 50 reviewed by a person |
 | Retrieval (dense, BM25, RRF fusion, cross-encoder re-ranking) and retrieval metrics | Done |
 | Generation with citations | Done |
-| Answer evaluation | Done: 50 questions, LLM judge (golden set LLM-checked; q24 reviewed by a person) |
+| Answer evaluation | Done: 50 questions, LLM judge |
 | Chat UI (Streamlit) | Done |
 | HTTP API (FastAPI) | Done |
 | Vector store (pgvector) | Done; optional, same results as in-memory |
@@ -167,7 +167,7 @@ A chunk counts as relevant to a piece of evidence when the overlap covers at lea
 
 `guidesearch golden` checks that every quote occurs exactly once in its document, that the type rules hold, and that every piece of evidence has at least one relevant chunk under every chunking strategy. It currently passes: each piece of evidence maps to 1 to 3 chunks.
 
-All 50 questions were drafted by an LLM from the source text. `reviewed: true` means a person has checked the question wording, the reference answer and the evidence; an LLM check does not count, so 49 questions stay `false`. Unanswerable questions were checked by searching the corpus for the key terms.
+All 50 questions were drafted by an LLM from the source text. `reviewed: true` means a person has checked the question wording, the reference answer and the evidence; an LLM check does not count. All 50 are now `true`. Unanswerable questions were checked by searching the corpus for the key terms.
 
 **LLM review.** Every reference answer and quote was then checked against the source documents, in two passes, by the same model that drafted them, so this is not an independent check. Changes made:
 
@@ -177,7 +177,7 @@ All 50 questions were drafted by an LLM from the source text. `reviewed: true` m
 - u01's note was corrected: the corpus never says "Scotland"; it links two Scottish resources and says it is for settings across England.
 - A second pass checked every reference sentence against its quote and found 12 more answerable questions (q01, q04, q10, q14, q17, q20, q24, q28, q29, q33, q34, q42) whose reference used an adjacent sentence. Those quotes were extended the same way. q24 gained a note that its dosing advice is British Geriatrics Society advice from November 2017.
 
-22 questions needed no change. The review's decision and a note on each question are recorded on a review page. q24 was also approved by a person and is the one question marked `reviewed: true`; the other 49 stay `false` until a person checks them. The second pass only extended quotes, so answers and judge scores did not change; search and citation scores were re-run. Citation recall did not change, section-chunk search scores moved by at most 0.001, and fixed-chunk scores by at most 0.012 (MRR@10).
+22 questions needed no change. The review's decision and a note on each question are recorded on a review page. A person then went through all 50 on the review page and approved every one as corrected, so all are marked `reviewed: true`. The second pass only extended quotes, so answers and judge scores did not change; search and citation scores were re-run. Citation recall did not change, section-chunk search scores moved by at most 0.001, and fixed-chunk scores by at most 0.012 (MRR@10).
 
 ## Retrieval
 
@@ -203,7 +203,7 @@ Retriever configurations are named by joining parts with `+`:
 
 With 42 questions, one question moving from found to not found changes R@5 by about 0.024 (less for questions with several pieces of evidence). Differences smaller than that are noise.
 
-**Results** (`uv run guidesearch eval-retrieval`, corrected golden set; LLM-checked, q24 reviewed by a person). Latency is the median per query on a laptop CPU.
+**Results** (`uv run guidesearch eval-retrieval`, corrected golden set, reviewed by a person). Latency is the median per query on a laptop CPU.
 
 | Chunks | Retriever | R@5 | R@20 | MRR@10 | nDCG@10 | p50 latency |
 | --- | --- | --- | --- | --- | --- | --- |

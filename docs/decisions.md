@@ -44,7 +44,7 @@ These errors matter in a specific way. The answer judge scores responses against
 
 Two review passes, both checking every sentence against the source, corrected 28 questions. Most fixes extended a quote to cover the sentence the reference relied on. One question I had planned as "unanswerable", about reduced oseltamivir doses, turned out to be answered by an appendix of the outbreak guidance, so it became an ordinary question. It is also the one question a person has reviewed.
 
-The `reviewed` flag stays false for the other 49. A model checking its own drafts is not an independent review, and the flag would mean nothing if it said otherwise.
+A model checking its own drafts is not an independent review, so the `reviewed` flag stayed false until a person had been through the set. That happened last: every question was read on a review page that showed each quote in its surrounding source text, and all 50 were approved as corrected.
 
 ## Retrieval: what the measurements showed
 
@@ -94,4 +94,4 @@ I added the FastAPI service and pgvector to round out the stack, and expected ne
 
 ## What the numbers can and cannot support
 
-The final pipeline finds 93% of the needed evidence in its top 5, declines all eight out-of-scope questions, and almost never says anything its sources do not. Those results are real, but they rest on 50 questions that a model wrote and a model checked, judged in part by the same model. A one-question change moves recall at 5 by about 0.024, so small differences between configurations are noise. The clearest conclusions are the large effects: section chunks over fixed windows, and headers plus re-ranking over everything else. The multi-document weakness is just as clear, but how to fix it is still open.
+The final pipeline finds 93% of the needed evidence in its top 5, declines all eight out-of-scope questions, and almost never says anything its sources do not. Those results are real, but they rest on 50 questions that a model wrote and a person then reviewed, and the answers are judged in part by the same model that wrote them. A one-question change moves recall at 5 by about 0.024, so small differences between configurations are noise. The clearest conclusions are the large effects: section chunks over fixed windows, and headers plus re-ranking over everything else. The multi-document weakness is just as clear, but how to fix it is still open.

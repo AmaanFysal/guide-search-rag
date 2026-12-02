@@ -12,7 +12,8 @@
 #   multi_doc    - needs evidence from two or more documents
 #   unanswerable - the corpus does not answer it; the system should say "not found"
 #
-# reviewed: false means drafted by an LLM from the source text and not yet checked by a person.
+# Questions were drafted by an LLM from the source text. reviewed: true means a person has checked
+# the question, reference answer and evidence against the source.
 
 questions:
   # ---------------------------------------------------------------- ventilation and air quality
@@ -28,7 +29,7 @@ questions:
         quote: "Place them at head height and keep them away from: - windows - doors - air supply openings"
       - doc: hse-ventilation-co2-monitors
         quote: "Position the monitors over 50cm away from people as their exhaled breath contains CO2. If your monitor is too close it may give a misleadingly high reading. Try out several locations to find the most representative position for the monitor in the space. In larger spaces more than one sampling location will usually be required."
-    reviewed: false
+    reviewed: true
 
   - id: q02
     type: exact_term
@@ -40,7 +41,7 @@ questions:
     evidence:
       - doc: hse-ventilation-co2-monitors
         quote: "1000ppm is equivalent to about 10 litres per second, per person. CO2 levels consistently higher than 1500ppm in an occupied room indicate poor ventilation and you should take action to improve it. Remember that CO2 measurements are only a broad guide to ventilation rather than demonstrating 'safe levels'"
-    reviewed: false
+    reviewed: true
 
   - id: q03
     type: exact_term
@@ -49,7 +50,7 @@ questions:
     evidence:
       - doc: hse-ventilation-co2-monitors
         quote: "The most appropriate portable devices to use in the workplace are non-dispersive infrared (NDIR) CO2 monitors."
-    reviewed: false
+    reviewed: true
 
   - id: q04
     type: lookup
@@ -63,7 +64,7 @@ questions:
         or:
           - doc: hse-ventilation-assessing-risk
             quote: "The fresh-air supply rate should not normally fall below 5 to 8 litres per second, per occupant."
-    reviewed: false
+    reviewed: true
 
   - id: q05
     type: lookup
@@ -75,7 +76,7 @@ questions:
     evidence:
       - doc: hse-ventilation-overview
         quote: "Under regulation 6 of the Workplace Health, Safety and Welfare Regulations, employers must ‘ensure that every enclosed workplace is ventilated by a sufficient quantity of fresh or purified air’."
-    reviewed: false
+    reviewed: true
 
   - id: q06
     type: multi_doc
@@ -89,7 +90,7 @@ questions:
         quote: "partially opening windows and doors can still provide adequate ventilation - opening higher-level windows will create fewer draughts - using trickle vents rather than opening windows"
       - doc: hse-ventilation-how-to-improve
         quote: "If it's too cold for the people in the room you can do this when they leave for a break. Even 10 minutes an hour can help increase the amount of fresh air, depending on the size of the room."
-    reviewed: false
+    reviewed: true
 
   - id: q07
     type: lookup
@@ -100,7 +101,7 @@ questions:
     evidence:
       - doc: ipc-asc-standard-precautions
         quote: "If a person has a cough or other respiratory symptoms, portable fans should be switched off where possible until the person is better, unless needed for comfort or safety. Do not use fans during an outbreak."
-    reviewed: false
+    reviewed: true
 
   - id: q08
     type: lookup
@@ -111,7 +112,7 @@ questions:
     evidence:
       - doc: ipc-asc-standard-precautions
         quote: "Keep internal doors open to improve airflow, but only if fire safety is not compromised. Keep doors closed when caring for someone with an infection, based on risk assessment."
-    reviewed: false
+    reviewed: true
 
   - id: q09
     type: multi_doc
@@ -129,7 +130,7 @@ questions:
         quote: "Do not use fans during an outbreak."
       - doc: ari-outbreaks-care-homes
         quote: "Meeting spaces that can be readily decontaminated and ventilated, or meetings at windows, or outdoors if safe and in suitable weather can also be considered."
-    reviewed: false
+    reviewed: true
 
   - id: q10
     type: lookup
@@ -141,7 +142,7 @@ questions:
     evidence:
       - doc: ukhsa-ventilation-respiratory
         quote: "Air cleaning devices are not a substitute for good ventilation, however where it is not possible to maintain good ventilation, air cleaning units utilising HEPA filters or UV technologies could be a useful alternative for reducing airborne transmission of viruses. Things to consider when using air cleaning devices include whether the unit will be appropriate for the size of the area and other factors, such as noise and maintenance."
-    reviewed: false
+    reviewed: true
 
   - id: q11
     type: multi_doc
@@ -155,7 +156,7 @@ questions:
         quote: "Devices that only recirculate indoor air will not remove airborne virus from the home."
       - doc: hse-ventilation-how-to-improve
         quote: "Air to be recirculated should be adequately filtered to remove particulates and should have fresh air added to it before being reintroduced into the workplace."
-    reviewed: false
+    reviewed: true
 
   - id: q12
     type: lookup
@@ -166,7 +167,7 @@ questions:
     evidence:
       - doc: ukhsa-ventilation-respiratory
         quote: "If you are 65 or older, or if you have a long-term health condition, you should keep the temperature in the room you are in to at least 18°C"
-    reviewed: false
+    reviewed: true
 
   - id: q13
     type: lookup
@@ -180,7 +181,7 @@ questions:
         quote: "Environmental measures such as effective ventilation have been implemented."
       - doc: cqc-ipc-care-homes
         quote: "How has the layout and facilities of the premises been changed to support IPC and good ventilation?"
-    reviewed: false
+    reviewed: true
 
   # ------------------------------------------------------------------- respiratory infections
   - id: q14
@@ -195,7 +196,7 @@ questions:
         quote: "An outbreak of an ARI is defined as 2 or more ARI or ILI cases in epidemiologically-linked residents. A 5-day window for case onset can be used as a pragmatic window for determining if there is an outbreak"
       - doc: ari-ipc-asc
         quote: "If 2 or more linked care home residents develop symptoms of a respiratory infection within 5 days of each other, the care home should undertake a risk assessment as soon as possible. The risk assessment should help to determine if there is an outbreak and if control measures are needed. The provider should inform the HPT (or other local partner) of a suspected outbreak."
-    reviewed: false
+    reviewed: true
 
   - id: q15
     type: lookup
@@ -207,7 +208,7 @@ questions:
     evidence:
       - doc: ari-outbreaks-care-homes
         quote: "Outbreak measures can be lifted 5 days after the onset of symptoms in the most recent symptomatic resident. A local risk assessment should underpin the decision to lift outbreak control measures."
-    reviewed: false
+    reviewed: true
 
   - id: q16
     type: lookup
@@ -219,7 +220,7 @@ questions:
     evidence:
       - doc: ari-report-outbreak
         quote: "If you cannot test people, do not wait. Report as soon as possible. You’ll need to know the: - setting postcode - Care Quality Commission (CQC) location ID, if you are CQC registered - total number of service users and staff in your setting - number of service users and staff with symptoms - dates when people’s symptoms started - test results for anyone tested for any ARI, for example COVID-19, flu or RSV - number of service users and staff vaccinated for COVID-19 and flu - number of service users vaccinated for RSV"
-    reviewed: false
+    reviewed: true
 
   - id: q17
     type: lookup
@@ -233,7 +234,7 @@ questions:
         or:
           - doc: understanding-infection-asc
             quote: "It is important to recognise potential outbreaks promptly, and to implement control measures as soon as possible, to prevent further cases."
-    reviewed: false
+    reviewed: true
 
   - id: q18
     type: lookup
@@ -248,7 +249,7 @@ questions:
         or:
           - doc: ari-outbreaks-care-homes
             quote: "Infection: Confirmed Covid-19 | Infectious period for residents: Minimum 5 days from symptom onset."
-    reviewed: false
+    reviewed: true
 
   - id: q19
     type: table
@@ -257,7 +258,7 @@ questions:
     evidence:
       - doc: ari-outbreaks-care-homes
         quote: "Infection: Confirmed or probable influenza and has been treated with an antiviral | Infectious period for residents: The patient should be supported to stay away from others for at least 3 days, or until symptoms have resolved if longer."
-    reviewed: false
+    reviewed: true
 
   - id: q20
     type: exact_term
@@ -274,7 +275,7 @@ questions:
             quote: "Filtering face piece respirator (e.g. FFP3): single use 1 (the user needs to be fit tested for a specfic respirator and perform a fit-check to ensure correct fitting)."
       - doc: ari-ipc-asc
         quote: "they should be fit tested to the user to ensure the required protection is provided. FFP3 respirators must be fit checked each time they are used."
-    reviewed: false
+    reviewed: true
 
   - id: q21
     type: table
@@ -286,7 +287,7 @@ questions:
     evidence:
       - doc: ari-ppe-poster
         quote: "Activity: General cleaning duties in the room of a person with suspected or confirmed ARI. | Disposable gloves (of the type appropriate to perform the task): Only wear if risk assessment indicates likely contact with blood, body fluids or chemicals/cleaning products single use.1 | Disposable apron: Only wear if risk assessment indicates likely contact with blood, body fluids or chemicals/cleaning products single use.1 | Disposable fluid repellent surgical mask type IIR: single use.1 | Eye/face protection: single use 1 or sessional use.2"
-    reviewed: false
+    reviewed: true
 
   - id: q22
     type: table
@@ -299,7 +300,7 @@ questions:
         quote: "Activity: Giving personal care to a person with suspected or confirmed ARI. | Disposable gloves (of the type appropriate to perform the task): Only wear if risk assessment indicates likely contact with blood and body fluids single use.1 | Disposable apron: Only wear if risk assessment indicates likely contact with blood and body fluids single use.1 | Disposable fluid- repellent gown: single use.1 (Only wear by exception instead of apron if likely risk of extensive exposure to blood or body fluids). | Disposable fluid repellent surgical mask type IIR: single use.1 | Eye/face protection: single use 1 or sessional use.2"
       - doc: ari-ppe-poster
         quote: "A session ends when the care worker leaves the care setting/ exposure environment. Sessional use should always be risk assessed. PPE should be replaced or decontaminated (if reusable) of after each session or earlier if damaged, soiled, or uncomfortable."
-    reviewed: false
+    reviewed: true
 
   - id: q23
     type: table
@@ -311,7 +312,7 @@ questions:
     evidence:
       - doc: ipc-asc-staff-health
         quote: "Care and support workers with only mild symptoms of a respiratory illness, such as a runny nose, sore throat or mild cough, who are otherwise well enough to work do not usually need to stay away from work. They should follow standard infection control precautions, including good hand hygiene, and monitor their symptoms. and follow local advice on the use of face masks where appropriate."
-    reviewed: false
+    reviewed: true
 
   - id: q24
     type: lookup
@@ -335,7 +336,7 @@ questions:
     evidence:
       - doc: ari-outbreaks-care-homes
         quote: "Antiviral prophylaxis is most effective if initiated within 48 hours of exposure."
-    reviewed: false
+    reviewed: true
 
   - id: q26
     type: lookup
@@ -347,7 +348,7 @@ questions:
     evidence:
       - doc: ari-outbreaks-care-homes
         quote: "Once an outbreak of ARI is identified, closure of the home to new admissions may be considered. Decisions around potential new admissions during an outbreak are not straightforward and the care home should discuss this with the hospital discharge team, the commissioning authority, and the patient themselves or their relatives. Safe staffing levels may also be an important consideration. See also Appendix 1 on discharges from hospitals to care homes during outbreaks. Transfers to other social care providers (for example another care home) during the outbreak period should be avoided."
-    reviewed: false
+    reviewed: true
 
   - id: q27
     type: multi_doc
@@ -364,7 +365,7 @@ questions:
         quote: "Visiting that is required on grounds of compassion or health and safety should continue, even where exceptional circumstances apply."
       - doc: ari-ipc-asc
         quote: "End of life visits and visits from health professionals should always be facilitated, and CQC inspectors must be allowed entry to the care home"
-    reviewed: false
+    reviewed: true
 
   - id: q28
     type: lookup
@@ -376,7 +377,7 @@ questions:
     evidence:
       - doc: safer-visiting-outbreaks
         quote: "People should not visit if they have symptoms of any infectious illness or if they consider themselves to be infectious for any reason, unless there are exceptional circumstances, such as end-of-life care. They should stop visiting for any required exclusion period (for example, 48 hours after recovery for gastrointestinal infections)."
-    reviewed: false
+    reviewed: true
 
   # ------------------------------------------------------------- general infection control
   - id: q29
@@ -391,7 +392,7 @@ questions:
         or:
           - doc: ipc-asc-diarrhoea-vomiting
             quote: "Wash hands with liquid soap and warm water before and after each contact with the person and their environment (home, bedroom, bathroom, or toilet). Remember, alcohol-based hand rub is not effective against all diarrhoea or vomiting pathogens, especially norovirus and C. difficile."
-    reviewed: false
+    reviewed: true
 
   - id: q30
     type: table
@@ -403,7 +404,7 @@ questions:
         or:
           - doc: ipc-asc-diarrhoea-vomiting
             quote: "Care and support workers who develop symptoms of vomiting and/or diarrhoea should be excluded from work until they have been symptom free for 48 hours."
-    reviewed: false
+    reviewed: true
 
   - id: q31
     type: exact_term
@@ -412,7 +413,7 @@ questions:
     evidence:
       - doc: ipc-asc-diarrhoea-vomiting
         quote: "SIGHT stands for (Suspect, Individual (person), Gloves, Hand hygiene, Test)."
-    reviewed: false
+    reviewed: true
 
   - id: q32
     type: lookup
@@ -423,7 +424,7 @@ questions:
     evidence:
       - doc: ipc-asc-diarrhoea-vomiting
         quote: "take a stool sample if there are 3 or more loose stools, between type 5 and 7 on the Bristol stool chart, within 24 hours to find out which pathogen is the cause. Speak to the person’s GP to get a specific stool sample pot or container. In a care home, these may already be available. In domiciliary care, inform the care manager or nominated deputy and ensure support is available to get a container and enable testing. Collect the stool in the sample pot, secure it, and take it to the GP surgery for transport to the hospital laboratory. Care homes may have their own collection arrangements, so follow local policy. Try to collect and send the sample quickly, ideally within 24 hours of symptom onset for the most accurate results."
-    reviewed: false
+    reviewed: true
 
   - id: q33
     type: lookup
@@ -436,7 +437,7 @@ questions:
         quote: "waste that is not infectious or hazardous but may contain body fluids, secretions, or excretions - types of waste that might have the potential to have an unpleasant odour and appearance, for example incontinence pads"
       - doc: ipc-asc-standard-precautions
         quote: "Always dispose of offensive waste at the point of care using the yellow tiger stripe bag."
-    reviewed: false
+    reviewed: true
 
   - id: q34
     type: exact_term
@@ -447,7 +448,7 @@ questions:
     evidence:
       - doc: ipc-asc-standard-precautions
         quote: "Step 2: Put chlorine granules (if available), directly on the spill so long as the surface will not be damaged by these. If chlorine granules are not available, cover the spill with disposable paper towels or an alternative absorbent product to absorb and contain it. Then pour 10,000 ppm chlorine solution onto the towels so long as the surface will not be damaged by doing this. Follow manufacturer’s instructions for dilution and contact time or leave for at least 3 minutes if no other contact time is provided by the manufacturer."
-    reviewed: false
+    reviewed: true
 
   - id: q35
     type: lookup
@@ -461,7 +462,7 @@ questions:
         quote: "Infectious linen or clothing has been used by a person known or suspected to have an infection. It should be handled as follows: - seal in a water-soluble bag inside a waterproof plastic bag - place the water-soluble bag directly into the washing machine as soon as possible, do not open inner bags"
       - doc: ipc-asc-standard-precautions
         quote: "disinfect using washing cycles: 65ºC for at least 10 minutes or 71ºC for at least 3 minutes"
-    reviewed: false
+    reviewed: true
 
   - id: q36
     type: exact_term
@@ -472,7 +473,7 @@ questions:
     evidence:
       - doc: ipc-asc-why-it-matters
         quote: "Hot water should be at safe temperatures: - storage: above 60°C - distribution: above 50°C Use thermostatic mixing valves to reduce scalding risks while keeping temperatures high enough to control Legionella."
-    reviewed: false
+    reviewed: true
 
   - id: q37
     type: lookup
@@ -484,7 +485,7 @@ questions:
     evidence:
       - doc: ipc-asc-manager-resources
         quote: "There is no legal requirement for ASC providers to produce or publish an annual statement, but many providers choose to do so as part of good governance and quality improvement. It is usually produced by ASC providers such as care homes, home care agencies, and supported living services. There is no legal requirement to use a specific format for an annual statement. From an IPC perspective, it is good practice to include the following information: - known outbreaks of infection - action taken following an outbreak of infection - audits undertaken and subsequent actions - risk assessments undertaken for prevention and control of infection - education and training received by staff"
-    reviewed: false
+    reviewed: true
 
   - id: q38
     type: lookup
@@ -495,7 +496,7 @@ questions:
     evidence:
       - doc: ipc-asc-vaccinations
         quote: "Vaccination in the UK is not mandatory but is instead an individual decision based on the principle of informed consent. Documentation of care and support staff vaccination status is recommended but again is not mandatory."
-    reviewed: false
+    reviewed: true
 
   - id: q39
     type: lookup
@@ -507,7 +508,7 @@ questions:
     evidence:
       - doc: ipc-asc-tuberculosis
         quote: "ask the person to wear a fluid resistant surgical mask (FRSM) when they have contact with people visiting them or if they need to leave their accommodation until they have been assessed by a TB specialist and given appropriate advice. If a person has cognitive impairments or other factors that may impact their ability to adhere to staying away from others or wearing a mask, complete a risk assessment with their TB specialist in the first instance. Support the person to stay away from others and remain in their own room or at home, if possible, and to avoid accessing communal areas and non-essential visitors until they are advised by their TB specialist that they are not infectious."
-    reviewed: false
+    reviewed: true
 
   - id: q40
     type: lookup
@@ -518,7 +519,7 @@ questions:
     evidence:
       - doc: ipc-asc-infections-a-z
         quote: "Suspected iGAS cases must be notified urgently to HPTs to allow contact tracing, as close contacts are at greater risk of developing iGAS infection. Any suspected outbreaks must be reported to the UKHSA local HPT and CQC."
-    reviewed: false
+    reviewed: true
 
   - id: q41
     type: lookup
@@ -529,7 +530,7 @@ questions:
     evidence:
       - doc: cqc-ipc-care-homes
         quote: "Staff have received appropriate training in PPE use. This should include the recommended PPE that should be worn depending on the task being carried out and the level of infection risk, sessional and individual use, correct donning and doffing and safe disposal of used PPE."
-    reviewed: false
+    reviewed: true
 
   - id: q42
     type: multi_doc
@@ -543,7 +544,7 @@ questions:
         quote: "A terminal clean (deep clean) is a one-off clean that is carried out once the outbreak has been declared over by either the UKHSA local HTP, IPC team, or ICB. Carry out a terminal clean of the affected person’s rooms and environment and all communal areas (or the whole setting if widely impacted)."
       - doc: ari-outbreaks-care-homes
         quote: "It is important to maintain SICP measures after the lifting of outbreak restrictions."
-    reviewed: false
+    reviewed: true
 
   # ---------------------------------------------------------------------------- unanswerable
   - id: u01
@@ -554,51 +555,51 @@ questions:
       Near miss. The guidance says it is for adult social care settings across England. It links
       two Scottish resources (a monitoring framework and a cleaning specification) but gives no
       Scottish rules.
-    reviewed: false
+    reviewed: true
 
   - id: u02
     type: unanswerable
     question: How many air changes per hour are required in a care home bedroom?
     reference_answer: Not found in the guidance.
     notes: Near miss. HSE gives litres per second per person, not air changes per hour.
-    reviewed: false
+    reviewed: true
 
   - id: u03
     type: unanswerable
     question: Which brand of CO2 monitor should a care home buy?
     reference_answer: Not found in the guidance.
     notes: Near miss. HSE recommends NDIR monitors but names no brands.
-    reviewed: false
+    reviewed: true
 
   - id: u04
     type: unanswerable
     question: How much can CQC fine a care home for poor infection control?
     reference_answer: Not found in the guidance.
-    reviewed: false
+    reviewed: true
 
   - id: u05
     type: unanswerable
     question: Are care workers entitled to statutory sick pay while off with flu?
     reference_answer: Not found in the guidance.
     notes: Near miss. Staff exclusion periods are covered; pay is not.
-    reviewed: false
+    reviewed: true
 
   - id: u06
     type: unanswerable
     question: How often should a care home have its water tested for Legionella bacteria?
     reference_answer: Not found in the guidance.
     notes: Near miss. Water temperatures and flushing are covered; sampling frequency is not.
-    reviewed: false
+    reviewed: true
 
   - id: u07
     type: unanswerable
     question: What relative humidity should care home bedrooms be kept at?
     reference_answer: Not found in the guidance.
-    reviewed: false
+    reviewed: true
 
   - id: u08
     type: unanswerable
     question: Can we use an ozone generator to disinfect rooms after a COVID outbreak?
     reference_answer: Not found in the guidance.
     notes: Near miss. Terminal cleaning and disinfectant standards are covered; ozone is not.
-    reviewed: false
+    reviewed: true
