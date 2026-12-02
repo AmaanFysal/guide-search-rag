@@ -59,7 +59,6 @@ class AskResponse(BaseModel):
     sources: list[Source]
     retrieved: list[str] = Field(description="Chunk ids sent to the model, best first")
     model: str
-    fallback_models: list[str]
     timings: Timings
     tokens: Tokens
 
@@ -97,7 +96,6 @@ def to_response(gen: Generator, ans: Answer) -> AskResponse:
         sources=sources,
         retrieved=ans.retrieved,
         model=ans.model,
-        fallback_models=ans.fallback_models,
         timings=Timings(retrieval_ms=ans.retrieval_ms, generation_ms=ans.generation_ms),
         tokens=Tokens(input=ans.input_tokens, output=ans.output_tokens),
     )

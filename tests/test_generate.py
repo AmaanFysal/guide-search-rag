@@ -44,7 +44,7 @@ class FakeClient:
             content=content, stop_reason=stop_reason, model="claude-opus-5-5",
             usage=NS(input_tokens=100, output_tokens=20),
         )  # fmt: skip
-        self.beta = NS(messages=NS(create=lambda **kw: self.requests.append(kw) or response))
+        self.messages = NS(create=lambda **kw: self.requests.append(kw) or response)
 
 
 def generator(client) -> Generator:

@@ -204,8 +204,8 @@ def _decomposer():
     return Decomposer(anthropic.Anthropic(), DECOMP_CACHE)
 
 
-def build_generator(retriever_name: str = PIPELINE_RETRIEVER):
-    from guidesearch.generate import Generator
+def build_generator(retriever_name: str = PIPELINE_RETRIEVER, model: str | None = None):
+    from guidesearch.generate import MODEL, Generator
     from guidesearch.retrieve import CrossEncoder, Embedder, build_retriever
 
     docs = {s.id: load_document(PARSED / f"{s.id}.json") for s in load_manifest(MANIFEST)}
@@ -221,7 +221,7 @@ def build_generator(retriever_name: str = PIPELINE_RETRIEVER):
         _decomposer() if "decomp" in retriever_name else None,
         _vector_store(),
     )
-    return Generator(retriever, chunks, docs)
+    return Generator(retriever, chunks, docs, model=model or MODEL)
 
 
 def cmd_ask(args: argparse.Namespace) -> None:
@@ -250,8 +250,6 @@ def cmd_ask(args: argparse.Namespace) -> None:
         f"\n{ans.model}, {ans.input_tokens:,} in / {ans.output_tokens:,} out tokens,"
         f" retrieval {ans.retrieval_ms:,.0f} ms, generation {ans.generation_ms:,.0f} ms"
     )
-    if ans.fallback_models:
-        print(f"Answered by fallback model: {', '.join(ans.fallback_models)}")
 
 
 def cmd_eval_answers(args: argparse.Namespace) -> None:
@@ -263,9 +261,12 @@ def cmd_eval_answers(args: argparse.Namespace) -> None:
         if unknown:
             sys.exit(f"Unknown question ids: {', '.join(sorted(unknown))}")
         questions = [q for q in questions if q.id in args.ids]
-    name = f"{PIPELINE_STRATEGY}-{args.retriever}" + ("-subset" if args.ids else "")
+    name = f"{PIPELINE_STRATEGY}-{args.retriever}"
+    if args.model:
+        name += f"-{args.model}"
+    name += "-subset" if args.ids else ""
     out = ANSWER_RESULTS / f"{name}.json"
-    generator = build_generator(args.retriever)
+    generator = build_generator(args.retriever, args.model)
     if args.rejudge:
         if not out.exists():
             sys.exit(f"No saved answers to re-judge at {out.relative_to(ROOT)}")
@@ -365,6 +366,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--ids", nargs="+", help="only these question ids")
     p.add_argument("--retriever", default=PIPELINE_RETRIEVER, help="retriever configuration")
     p.add_argument("--workers", type=int, default=4, help="parallel API calls")
+    p.add_argument("--model", help="answer model (default claude-opus-5-5); the judge stays Opus")
     p.add_argument("--rejudge", action="store_true", help="re-run only the judge on saved answers")
     p.set_defaults(func=cmd_eval_answers)
 

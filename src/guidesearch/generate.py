@@ -11,7 +11,7 @@ When the documents do not answer the question, the model replies with NOT_FOUND 
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from guidesearch.models import Chunk, Document
 from guidesearch.retrieve import Retriever
@@ -20,7 +20,6 @@ MODEL = "claude-opus-5-5"
 EFFORT = "medium"
 TOP_K = 5
 NOT_FOUND = "NOT_FOUND"
-FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 SYSTEM_PROMPT = f"""\
 You answer questions from staff working in UK adult social care, such as care home \
@@ -66,7 +65,6 @@ class Answer:
     output_tokens: int
     retrieval_ms: float
     generation_ms: float
-    fallback_models: list[str] = field(default_factory=list)
 
 
 def excerpt_title(chunk: Chunk, doc: Document) -> str:
@@ -89,17 +87,17 @@ def _document_block(chunk: Chunk, doc: Document) -> dict:
     }
 
 
-def build_request(question: str, chunks: list[Chunk], docs: dict[str, Document]) -> dict:
+def build_request(
+    question: str, chunks: list[Chunk], docs: dict[str, Document], model: str = MODEL
+) -> dict:
     content = [_document_block(c, docs[c.doc_id]) for c in chunks]
     content.append({"type": "text", "text": question})
     return {
-        "model": MODEL,
+        "model": model,
         "max_tokens": 16000,
         "system": SYSTEM_PROMPT,
         "output_config": {"effort": EFFORT},
         "messages": [{"role": "user", "content": content}],
-        "betas": [FALLBACK_BETA],
-        "fallbacks": "default",  # on a safety-classifier refusal, retry on a fallback model
     }
 
 
@@ -152,6 +150,7 @@ class Generator:
         docs: dict[str, Document],
         client=None,
         top_k: int = TOP_K,
+        model: str = MODEL,
     ):
         if client is None:
             import anthropic
@@ -162,6 +161,7 @@ class Generator:
         self.by_id = {c.id: c for c in chunks}
         self.docs = docs
         self.top_k = top_k
+        self.model = model
 
     def answer(self, question: str) -> Answer:
         t0 = time.perf_counter()
@@ -172,12 +172,10 @@ class Generator:
         """Generation only, from already-retrieved chunk ids. Safe to call from threads."""
         chunks = [self.by_id[cid] for cid in ids]
         t0 = time.perf_counter()
-        response = self.client.beta.messages.create(**build_request(question, chunks, self.docs))
+        request = build_request(question, chunks, self.docs, self.model)
+        response = self.client.messages.create(**request)
         generation_ms = (time.perf_counter() - t0) * 1000
         text, found, citations, sources = parse_response(question, response, chunks, self.docs)
-        fallbacks = [
-            b.to.model for b in response.content if b.type == "fallback"
-        ]  # models that took over after a decline
         return Answer(
             question=question,
             text=text,
@@ -191,5 +189,4 @@ class Generator:
             output_tokens=response.usage.output_tokens,
             retrieval_ms=retrieval_ms,
             generation_ms=generation_ms,
-            fallback_models=fallbacks,
         )

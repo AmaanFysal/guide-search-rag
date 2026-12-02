@@ -33,8 +33,7 @@
   "cost_usd": {
    "generation": 0.206,
    "judge": 0.182
-  },
-  "fallbacks_used": 0
+  }
  },
  "questions": [
   {
@@ -238,7 +237,6 @@
     "notes": "The answer covers partial opening, high-level windows, trickle vents and airing between use, but omits the reference's 'even 10 minutes an hour' guidance."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3934,
@@ -455,7 +453,6 @@
     "notes": "The answer omits the reference's advice not to use portable fans during an outbreak and the framing of ventilation in shared spaces as preventing exposure at source."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5093,
@@ -580,7 +577,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3460,
@@ -705,7 +701,6 @@
     "notes": "The answer frames 2+ linked residents within 5 days as a risk-assessment trigger rather than the outbreak definition, but its substance matches the reference."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5148,
@@ -843,7 +838,6 @@
     "notes": "The answer omits the reference's points that end-of-life/compassionate visits must continue, that health professionals must be facilitated and that CQC inspectors must be allowed entry."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3259,
@@ -1120,7 +1114,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4641,

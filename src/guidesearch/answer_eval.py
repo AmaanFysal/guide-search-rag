@@ -32,7 +32,6 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from guidesearch.generate import (
-    FALLBACK_BETA,
     MODEL,
     Answer,
     Citation,
@@ -43,8 +42,19 @@ from guidesearch.generate import (
 from guidesearch.golden import Question, is_relevant
 from guidesearch.models import Chunk, Document
 
-# USD per million tokens for claude-opus-5-5
-PRICE_IN, PRICE_OUT = 4.00, 20.00
+# USD per million tokens (input, output)
+PRICES = {
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+}
+
+
+def _cost(model: str, tokens_in: int, tokens_out: int) -> float:
+    price_in, price_out = PRICES.get(model, PRICES[MODEL])
+    return (tokens_in * price_in + tokens_out * price_out) / 1e6
+
+
 COVERAGE_SCORE = {"full": 1.0, "partial": 0.5, "none": 0.0}
 
 JUDGE_PROMPT = """\
@@ -142,7 +152,6 @@ class QuestionEval:
             "correctness": self.correctness,
             "judgement": self.judgement.model_dump() if self.judgement else None,
             "model": a.model,
-            "fallback_models": a.fallback_models,
             "tokens": {
                 "generation": [a.input_tokens, a.output_tokens],
                 "judge": [self.judge_input_tokens, self.judge_output_tokens],
@@ -181,14 +190,12 @@ def judge(
         answer=re.sub(r"\[\d+\]", "", answer.text),
         reference=reference,
     )
-    response = client.beta.messages.parse(
+    response = client.messages.parse(
         model=MODEL,
         max_tokens=16000,
         output_config={"effort": "medium"},
         messages=[{"role": "user", "content": prompt}],
         output_format=Judgement,
-        betas=[FALLBACK_BETA],
-        fallbacks="default",
     )
     return response.parsed_output, response.usage.input_tokens, response.usage.output_tokens
 
@@ -228,7 +235,6 @@ def answer_from_saved(question: Question, row: dict) -> Answer:
         output_tokens=gen_out,
         retrieval_ms=row["latency_ms"]["retrieval"],
         generation_ms=row["latency_ms"]["generation"],
-        fallback_models=row["fallback_models"],
     )
 
 
@@ -309,8 +315,13 @@ def summarise(results: list[QuestionEval]) -> dict:
         },
         "tokens": {"generation": [gen_in, gen_out], "judge": [judge_in, judge_out]},
         "cost_usd": {
-            "generation": round((gen_in * PRICE_IN + gen_out * PRICE_OUT) / 1e6, 3),
-            "judge": round((judge_in * PRICE_IN + judge_out * PRICE_OUT) / 1e6, 3),
+            "generation": round(
+                sum(
+                    _cost(r.answer.model, r.answer.input_tokens, r.answer.output_tokens)
+                    for r in results
+                ),
+                3,
+            ),
+            "judge": round(_cost(MODEL, judge_in, judge_out), 3),
         },
-        "fallbacks_used": sum(bool(r.answer.fallback_models) for r in results),
     }

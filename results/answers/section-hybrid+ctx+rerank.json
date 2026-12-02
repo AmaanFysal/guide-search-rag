@@ -48,8 +48,7 @@
   "cost_usd": {
    "generation": 1.465,
    "judge": 1.163
-  },
-  "fallbacks_used": 0
+  }
  },
  "questions": [
   {
@@ -191,7 +190,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3010,
@@ -286,7 +284,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3150,
@@ -342,7 +339,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      2937,
@@ -476,7 +472,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3081,
@@ -566,7 +561,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4558,
@@ -774,7 +768,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3934,
@@ -860,7 +853,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4860,
@@ -964,7 +956,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4304,
@@ -1046,7 +1037,6 @@
     "notes": "The answer covers only the visiting-related ventilation point and misses the reference's points on regular fresh air in all areas, better ventilation in shared spaces, and avoiding portable fans."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4481,
@@ -1197,7 +1187,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4100,
@@ -1339,7 +1328,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3728,
@@ -1482,7 +1470,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3603,
@@ -1603,7 +1590,6 @@
     "notes": "The answer omits the reference's point that CQC asks how layout and facilities have been changed to support IPC and good ventilation."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5862,
@@ -1715,7 +1701,6 @@
     "notes": "The answer frames 2 linked residents as a risk-assessment trigger rather than the outbreak threshold, a slight framing difference from the reference but consistent with the excerpts."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5148,
@@ -1862,7 +1847,6 @@
     "notes": "The 'continue measures beyond these periods' sentence is lifted from the hospital discharge context (with a dangling 'see above') but is broadly consistent with excerpt 1's prolonged shedding caveat."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4552,
@@ -2037,7 +2021,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3045,
@@ -2197,7 +2180,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4824,
@@ -2331,7 +2313,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5292,
@@ -2413,7 +2394,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4014,
@@ -2586,7 +2566,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4261,
@@ -2702,7 +2681,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5836,
@@ -2835,7 +2813,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5676,
@@ -2947,7 +2924,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5589,
@@ -3085,7 +3061,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5704,
@@ -3197,7 +3172,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5041,
@@ -3361,7 +3335,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4554,
@@ -3538,7 +3511,6 @@
     "notes": "The answer omits the reference's points on compassionate or health and safety visits and on facilitating health professionals."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3868,
@@ -3628,7 +3600,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4895,
@@ -3753,7 +3724,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4844,
@@ -3852,7 +3822,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3967,
@@ -3942,7 +3911,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      2548,
@@ -4111,7 +4079,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3429,
@@ -4231,7 +4198,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3503,
@@ -4352,7 +4318,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5516,
@@ -4506,7 +4471,6 @@
     "notes": "The answer copies a dangling phrase, 'Follow the principles below', with nothing following it, but all of its claims are supported."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4233,
@@ -4583,7 +4547,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3483,
@@ -4716,7 +4679,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4929,
@@ -4850,7 +4812,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4148,
@@ -5031,7 +4992,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3737,
@@ -5152,7 +5112,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3460,
@@ -5259,7 +5218,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5027,
@@ -5529,7 +5487,6 @@
     "notes": "The answer covers the terminal clean but does not state that standard infection control precautions should continue after the outbreak."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4827,
@@ -5685,7 +5642,6 @@
     "notes": "The answer correctly says the guidance does not mention Scotland but does not state that it covers England only."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3935,
@@ -5806,7 +5762,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4423,
@@ -5888,7 +5843,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3406,
@@ -5974,7 +5928,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5559,
@@ -6009,7 +5962,6 @@
    "correctness": null,
    "judgement": null,
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5249,
@@ -6117,7 +6069,6 @@
     "notes": ""
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      3637,
@@ -6152,7 +6103,6 @@
    "correctness": null,
    "judgement": null,
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      4779,
@@ -6303,7 +6253,6 @@
     "notes": "The answer correctly declines, but its advice to check with the local Health Protection Team or IPC team about approved options is not stated in the excerpts."
    },
    "model": "claude-opus-5-5",
-   "fallback_models": [],
    "tokens": {
     "generation": [
      5310,
