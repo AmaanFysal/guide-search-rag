@@ -23,7 +23,7 @@ flowchart LR
 
 Best retrieval configuration, all 50 questions, Opus judging:
 
-| | Opus 5.5 answering | Sonnet 5.5 answering |
+| | Opus 5.5 answering | Sonnet 5.5 answering (default) |
 | --- | --- | --- |
 | Refusal accuracy | 8 of 8 (2 exact `NOT_FOUND`) | 8 of 8 (5 exact `NOT_FOUND`) |
 | False refusals | 0 of 42 | 0 of 42 |
@@ -35,7 +35,7 @@ Best retrieval configuration, all 50 questions, Opus judging:
 
 By question type the two models were identical on correctness: 1.000 for exact-term and table questions, 0.979 for lookups and 0.750 for multi-document questions. The multi-document questions are also where citation recall drops, to about 0.45, because retrieval often misses one of the sources.
 
-A full run costs about $2.60 with Opus answering and $1.70 with Sonnet; judging is about $1.05 to $1.16 of that. Retrieval for the run happens one question at a time because the local models are shared, and generation and judging run four requests in parallel, so 50 questions take about three minutes.
+A full run costs about $1.70 with Sonnet answering and $2.60 with Opus; judging is about $1.05 to $1.16 of that. Retrieval for the run happens one question at a time because the local models are shared, and generation and judging run four requests in parallel, so 50 questions take about three minutes.
 
 ## Bugs in the evaluation itself
 
@@ -47,4 +47,4 @@ A full run costs about $2.60 with Opus answering and $1.70 with Sonnet; judging 
 
 ## Limits
 
-Fifty questions means one question moves R@5 by about 0.024. The judge is the same model family that writes the answers and may favour them; citation recall, refusal counts and every retrieval metric avoid that. Each answer was generated once, and generation is not deterministic.
+Fifty questions means one question moves R@5 by about 0.024. The judge is always Opus. With Sonnet answering that is a check across models, and Opus judging its own answers gave almost the same scores, so self-preference does not appear to move the results much; both are Claude models, though, so it is not a fully independent check. Citation recall, refusal counts and every retrieval metric use no judge. Each answer was generated once, and generation is not deterministic.

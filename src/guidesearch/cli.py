@@ -261,9 +261,9 @@ def cmd_eval_answers(args: argparse.Namespace) -> None:
         if unknown:
             sys.exit(f"Unknown question ids: {', '.join(sorted(unknown))}")
         questions = [q for q in questions if q.id in args.ids]
-    name = f"{PIPELINE_STRATEGY}-{args.retriever}"
-    if args.model:
-        name += f"-{args.model}"
+    from guidesearch.generate import MODEL
+
+    name = f"{PIPELINE_STRATEGY}-{args.retriever}-{args.model or MODEL}"
     name += "-subset" if args.ids else ""
     out = ANSWER_RESULTS / f"{name}.json"
     generator = build_generator(args.retriever, args.model)
@@ -366,7 +366,9 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--ids", nargs="+", help="only these question ids")
     p.add_argument("--retriever", default=PIPELINE_RETRIEVER, help="retriever configuration")
     p.add_argument("--workers", type=int, default=4, help="parallel API calls")
-    p.add_argument("--model", help="answer model (default claude-opus-5-5); the judge stays Opus")
+    p.add_argument(
+        "--model", help="answer model (default claude-sonnet-5-5); the judge is always Opus"
+    )
     p.add_argument("--rejudge", action="store_true", help="re-run only the judge on saved answers")
     p.set_defaults(func=cmd_eval_answers)
 

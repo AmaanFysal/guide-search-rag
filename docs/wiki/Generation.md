@@ -22,6 +22,6 @@ The alternative is asking the model to quote its sources in the text. The Citati
 
 ## Model choice
 
-Answers use Claude Opus 5.5 at medium effort, about 4,400 input and 600 output tokens per question. Claude Sonnet 5.5 was evaluated as an alternative on all 50 questions, with Opus still judging. It matched Opus's correctness on every question, cited slightly more of the evidence (0.911 against 0.895), and took 2.9 seconds instead of 5.0 at $0.013 per question instead of $0.029. It also used the exact `NOT_FOUND` reply more consistently (5 of 8 out-of-scope questions). Its one unsupported claim was an inference: that staff should stay off if their symptoms are worse than mild.
+Answers use Claude Sonnet 5.5 at medium effort, about 4,400 input and 400 output tokens per question. The pipeline was built with Opus 5.5 answering; Sonnet then ran on all 50 questions with Opus judging both. It matched Opus's correctness on every question, cited slightly more of the evidence (0.911 against 0.895), and took 2.9 seconds instead of 5.0 at $0.013 per question instead of $0.029. It also used the exact `NOT_FOUND` reply more consistently (5 of 8 out-of-scope questions). Its one unsupported claim was an inference: that staff should stay off if their symptoms are worse than mild.
 
 Query decomposition, an optional retrieval step, only has to split a question into a few search queries, so it uses Claude Haiku 5.5.

@@ -32,7 +32,6 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from guidesearch.generate import (
-    MODEL,
     Answer,
     Citation,
     Generator,
@@ -41,6 +40,9 @@ from guidesearch.generate import (
 )
 from guidesearch.golden import Question, is_relevant
 from guidesearch.models import Chunk, Document
+
+# The judge is Opus regardless of which model wrote the answers.
+JUDGE_MODEL = "claude-opus-5-5"
 
 # USD per million tokens (input, output)
 PRICES = {
@@ -51,7 +53,7 @@ PRICES = {
 
 
 def _cost(model: str, tokens_in: int, tokens_out: int) -> float:
-    price_in, price_out = PRICES.get(model, PRICES[MODEL])
+    price_in, price_out = PRICES.get(model, PRICES[JUDGE_MODEL])
     return (tokens_in * price_in + tokens_out * price_out) / 1e6
 
 
@@ -191,7 +193,7 @@ def judge(
         reference=reference,
     )
     response = client.messages.parse(
-        model=MODEL,
+        model=JUDGE_MODEL,
         max_tokens=16000,
         output_config={"effort": "medium"},
         messages=[{"role": "user", "content": prompt}],
@@ -322,6 +324,6 @@ def summarise(results: list[QuestionEval]) -> dict:
                 ),
                 3,
             ),
-            "judge": round(_cost(MODEL, judge_in, judge_out), 3),
+            "judge": round(_cost(JUDGE_MODEL, judge_in, judge_out), 3),
         },
     }

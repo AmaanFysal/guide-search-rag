@@ -76,7 +76,7 @@ The system prompt told the model to reply with exactly `NOT_FOUND` when the exce
 
 Faithfulness ended up high: 47 of 48 answers had every claim supported by the passages they were given. The one exception is telling. When declining a question about ozone generators, the model added "check with your local Health Protection Team", which is reasonable advice that no passage contains. The failures are additions made out of helpfulness, not wrong facts.
 
-I built the pipeline with Opus answering, then ran Sonnet 5.5 on the same 50 questions with Opus still judging. Sonnet matched Opus's correctness on every question, cited slightly more of the evidence, used the exact `NOT_FOUND` reply more often (5 of 8 against 2), and took 2.9 seconds instead of 5.0 at under half the cost. On this task the larger model buys nothing measurable.
+I built the pipeline with Opus answering, then ran Sonnet 5.5 on the same 50 questions with Opus still judging. Sonnet matched Opus's correctness on every question, cited slightly more of the evidence, used the exact `NOT_FOUND` reply more often (5 of 8 against 2), and took 2.9 seconds instead of 5.0 at under half the cost. On this task the larger model buys nothing measurable, so Sonnet is now the default answer model and Opus stays as the judge.
 
 ## What failed in the evaluation itself
 
@@ -86,9 +86,9 @@ Three of my own mistakes changed the numbers and were found only by looking at i
 
 **Double rounding.** Results were saved rounded to four decimal places and shown rounded to three. For 11 figures that rounded the wrong way: section hybrid recall at 5 is 34/42 = 0.8095..., stored as 0.8095 and shown as 0.809 instead of 0.810. A reviewer spotted the one figure; checking it showed the pattern across the files. Summaries are now stored at full precision.
 
-**Cost and timing.** A full answer evaluation costs about $2.60 with Opus answering, and re-judging after the judge fix cost another $1.17. Search latency varied between runs on the same code, from 1.2 to 3.0 seconds per question, which is why the README gives a range rather than one number.
+**Cost and timing.** A full answer evaluation costs about $1.70 with Sonnet answering and $2.60 with Opus, and re-judging after the judge fix cost another $1.17. Search latency varied between runs on the same code, from 1.2 to 3.0 seconds per question, which is why the README gives a range rather than one number.
 
-There is also a limit I could not fix. The judge is the same model that writes the answers, and may favour its own style. Citation recall, refusal counts and every retrieval metric avoid this because they involve no judge, which is part of why the character-range labelling was worth its cost.
+There is also a limit I could only partly address. When Opus judged its own answers, it could have favoured its own style. With Sonnet answering, the judging crosses models, and the scores came out almost the same, which suggests the bias was small; both are Claude models, though, so it is not a fully independent check. Citation recall, refusal counts and every retrieval metric avoid this because they involve no judge, which is part of why the character-range labelling was worth its cost.
 
 ## The interface, API and vector store
 
@@ -98,4 +98,4 @@ The FastAPI service exists so the pipeline can be used by something other than t
 
 ## What the numbers can and cannot support
 
-The final pipeline finds 93% of the needed evidence in its top 5, declines all eight out-of-scope questions, and almost never says anything its sources do not. Those results are real, but they rest on 50 questions that a model wrote and a person then reviewed, and the answers are judged in part by the same model that wrote them. A one-question change moves recall at 5 by about 0.024, so small differences between configurations are noise. The clearest conclusions are the large effects: section chunks over fixed windows, and headers plus re-ranking over everything else. The multi-document weakness is just as clear, but how to fix it is still open.
+The final pipeline finds 93% of the needed evidence in its top 5, declines all eight out-of-scope questions, and almost never says anything its sources do not. Those results are real, but they rest on 50 questions that a model wrote and a person then reviewed, and the answers are judged in part by an LLM from the same model family. A one-question change moves recall at 5 by about 0.024, so small differences between configurations are noise. The clearest conclusions are the large effects: section chunks over fixed windows, and headers plus re-ranking over everything else. The multi-document weakness is just as clear, but how to fix it is still open.

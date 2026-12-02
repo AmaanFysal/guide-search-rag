@@ -16,7 +16,9 @@ from dataclasses import dataclass
 from guidesearch.models import Chunk, Document
 from guidesearch.retrieve import Retriever
 
-MODEL = "claude-opus-5-5"
+# Sonnet matched Opus on correctness for every golden question at under half the cost
+# (results/answers); see docs/wiki/Evaluation.md.
+MODEL = "claude-sonnet-5-5"
 EFFORT = "medium"
 TOP_K = 5
 NOT_FOUND = "NOT_FOUND"

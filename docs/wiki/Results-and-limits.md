@@ -4,7 +4,7 @@
 
 ## Final pipeline
 
-Section-aware chunks; BM25 and dense search fused with reciprocal rank fusion; the document title and heading indexed with each chunk; a cross-encoder re-ranking the top 20; Claude with the Citations API answering from the top 5.
+Section-aware chunks; BM25 and dense search fused with reciprocal rank fusion; the document title and heading indexed with each chunk; a cross-encoder re-ranking the top 20; Claude Sonnet 5.5 with the Citations API answering from the top 5.
 
 | Chunks | Retrieval | R@5 | R@20 | MRR@10 | nDCG@10 |
 | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Questions that need several documents are clearly weaker, at R@5 0.597 and corre
 
 - 50 questions: one question moves R@5 by about 0.024, so small differences are noise.
 - The questions were drafted by an LLM, corrected in two LLM passes against the source, then reviewed by a person.
-- The judge (Opus) may favour answers in its own style. Citation recall, refusal counts and retrieval metrics do not use a judge.
+- The judge is Opus. Judging Sonnet's answers is a check across models, and Opus judging its own answers scored almost the same, but both are Claude models. Citation recall, refusal counts and retrieval metrics do not use a judge.
 - Each answer was generated once.
 - Laptop CPU timings varied between runs: search took 1.2 to 3.0 seconds per question on the same code.
 - The guidance changes. Each raw file's fetch date and publisher date are recorded in `data/raw/lock.json`.
